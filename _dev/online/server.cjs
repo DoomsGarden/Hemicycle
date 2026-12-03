@@ -11,6 +11,12 @@ function createServer(config={}){
  const secret=config.secret||process.env.SUPABASE_SERVICE_ROLE_KEY;
  const catalog=require('../../js/orator-catalog.js');
  const edition=catalog.expansions?.at(-1)||null;
+ const legacyItalianRussianIds=new Set(['giorgia-meloni','matteo-salvini','vladimir-putin']);
+ const newItalianRussianIds=new Set(catalog.cards.filter(card=>['IT','RU'].includes(card.country)&&!legacyItalianRussianIds.has(card.id)).map(card=>card.id));
+ const opensCombat=new Set(['/ai','/queue','/rooms','/rooms/join','/rooms/invite','/rooms/accept']);
+ function compatibleOldCombat(state){
+  return state.players.every(player=>!player||![player.leader,...(player.cabinetIds||[])].some(id=>newItalianRussianIds.has(id)));
+ }
  const combat=require('./combat-service.cjs').create({url,key,secret,fetcher:upstream,observe}),economy=require('./economy-service.cjs').create({url,key,secret,fetcher:upstream,observe,queueOptions:config.queueOptions});
  const configured=!!(url&&/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)&&key&&origins.length&&!origins.includes('*'));
  const server=http.createServer(async(req,res)=>{
@@ -21,7 +27,7 @@ function createServer(config={}){
   const origin=req.headers.origin;if(origin&&!origins.includes(origin))return reply(403,{error:'Origen no permitido.'});
   if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Expose-Headers','X-Request-ID,Retry-After');}
   if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Headers','Authorization,Content-Type,X-Hemicycle-Catalog');res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');return reply(204,{});}
-  if(pathname==='/health'&&req.method==='GET')return reply(200,{service:'hemicycle-private-rooms',version:'v33.0.0.1',revision:/^[0-9a-f]{40}$/.test(process.env.RENDER_GIT_COMMIT||'')?process.env.RENDER_GIT_COMMIT:null,configured,combatEnabled:!!secret,catalogEdition:edition,catalogOrators:catalog.cards.length});
+  if(pathname==='/health'&&req.method==='GET')return reply(200,{service:'hemicycle-private-rooms',version:'v34.0.0.0',revision:/^[0-9a-f]{40}$/.test(process.env.RENDER_GIT_COMMIT||'')?process.env.RENDER_GIT_COMMIT:null,configured,combatEnabled:!!secret,catalogEdition:edition,catalogOrators:catalog.cards.length});
   if(req.method==='GET'&&pathname==='/rooms-test'){res.writeHead(308,{Location:'/rooms-test/'+new URL(req.url,'http://localhost').search});res.end();return;}
   const testFiles={'/rooms-test/':['lobby.html','text/html; charset=utf-8'],'/rooms-test/client.js':['lobby.js','text/javascript; charset=utf-8'],'/rooms-test/style.css':['lobby.css','text/css; charset=utf-8'],'/rooms-test/actions-art.png':['../../assets/actions/art-atlas.png','image/png'],'/rooms-test/combat.js':['../../js/online-combat-ui.js','text/javascript; charset=utf-8'],'/rooms-test/sdk.js':['../../js/supabase-sdk.js','text/javascript; charset=utf-8']};
   if(req.method==='GET'&&testFiles[pathname]){const [file,type]=testFiles[pathname];res.setHeader('Content-Type',type);if(type.startsWith('text/html'))res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");res.writeHead(200);res.end(fs.readFileSync(path.join(__dirname,file)));return;}
@@ -45,7 +51,7 @@ function createServer(config={}){
    return reply(404,{error:'Retrato no disponible.'});
   }
   if(req.method==='GET'&&pathname==='/rooms-test/catalog')return reply(200,{orators:require('./combat.cjs').cards,actions:require('./actions.cjs').cards});
-  if(req.method==='GET'&&pathname==='/rooms-test/config')return reply(configured?200:503,configured?{url,publishableKey:key}:{error:'Servicio pendiente de configurar.'});
+  if(req.method==='GET'&&pathname==='/rooms-test/config')return reply(configured?200:503,configured?{url,publishableKey:key,catalogEdition:edition}:{error:'Servicio pendiente de configurar.'});
   if(pathname==='/api/market/status'&&req.method==='GET')return reply(200,{enabled:configured&&!!secret,real:true,demo:false});
   if(!configured)return reply(503,{error:'Servicio de pruebas pendiente de configurar.'});
   const auth=req.headers.authorization;if(!auth||!/^Bearer [A-Za-z0-9._-]{1,8192}$/.test(auth))return reply(401,{error:'Inicia sesión.'});
@@ -57,10 +63,16 @@ function createServer(config={}){
     if(!body||typeof body!=='object'||Array.isArray(body))return reply(400,{error:'Solicitud no válida.'});
    }
    const givesCards=pathname==='/economy'&&['pack','claim','expansion-claim'].includes(body.command?.type);
-   if(edition&&req.headers['x-hemicycle-catalog']!==edition&&(givesCards||pathname.startsWith('/api/market/'))){
+   const outdated=edition&&req.headers['x-hemicycle-catalog']!==edition;
+   if(outdated&&(givesCards||pathname.startsWith('/api/market/'))){
     // A stale client cannot present a prize containing unknown cards. Use a
     // retryable status so its existing operation ID survives until reload.
     return reply(503,{code:'CATALOG_UPDATE_REQUIRED',error:'Actualiza Hemiciclo para abrir sobres, reclamar premios o usar el Mercado. La operación se conserva para reintentar.'});
+   }
+   const combatPath=pathname.match(/^\/combats\/([0-9a-f-]{36})$/i);
+   const oldCombatClient=outdated&&edition==='it-ru-2010-2026';
+   if(oldCombatClient&&req.method==='POST'&&(opensCombat.has(pathname)||combatPath&&body.command?.type==='ready')){
+    return reply(503,{code:'CATALOG_UPDATE_REQUIRED',error:'Actualiza Hemiciclo para preparar una partida online. Puedes reintentar al volver.'});
    }
    if(pathname.startsWith('/api/market/')||pathname==='/economy'||pathname==='/economy/initialize'||pathname==='/economy/import-request'||pathname==='/offline/tickets'||pathname==='/offline/risk'||pathname==='/offline/settle'){
     try{return reply(200,await economy(auth,pathname,req.method,body));}catch(e){return reply(e.status||409,{error:e.message,...(e.code?{code:e.code}:{})});}
@@ -74,10 +86,9 @@ function createServer(config={}){
     if(!response.ok)return reply(409,{error:'No se pudo preparar la Clasificatoria contra IA. Comprueba la nube, el gabinete y la actualización del servidor.'});
     const room=await response.json();try{await combat(auth,room.id,{type:'ready',cabinet:room.cabinet},body.operationId);}catch(e){return reply(e.status||409,{error:e.message});}delete room.cabinet;return reply(200,room);
    }
-   const combatPath=pathname.match(/^\/combats\/([0-9a-f-]{36})$/i);
    if(combatPath&&uuid.test(combatPath[1])&&(req.method==='GET'||req.method==='POST')){
     if(req.method==='POST'&&(!uuid.test(body.operationId||'')||!body.command||typeof body.command!=='object'||Array.isArray(body.command)))return reply(400,{error:'Acción de combate no válida.'});
-    try{return reply(200,await combat(auth,combatPath[1],req.method==='POST'?body.command:null,req.method==='POST'?body.operationId:null));}catch(e){return reply(e.status||409,{error:e.message});}
+    try{return reply(200,await combat(auth,combatPath[1],req.method==='POST'?body.command:null,req.method==='POST'?body.operationId:null,oldCombatClient?compatibleOldCombat:null));}catch(e){return reply(e.status||409,{error:e.message,...(e.code?{code:e.code}:{})});}
    }
    let method,args;
    if(req.method==='POST'&&pathname==='/queue'){if(!['normal','rapida','ranked'].includes(body.mode))return reply(400,{error:'Modo no válido.'});method='hemicycle_test_matchmake';args={p_mode:body.mode};}

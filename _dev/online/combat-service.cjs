@@ -23,12 +23,13 @@ function create({url,key,secret,fetcher=fetch,observe={conflict(){}}}){
   if(state?.status==='finished'&&state.xpVersion==='xp1'&&Array.isArray(state.xpAwards))result={...result,xp:state.xpAwards[load.side]||0};
   return {...E.project(state||E.initial(load.mode||'normal'),load.side,load.revision,load.now),rankedElo:load.rating,result,opponentKind:load.opponentKind||'player',presentation:[0,1].map(side=>C.combat(load.opponentKind==='ai'&&side===1?null:state?.presentation?.[side]))};
  }
- return async function handle(auth,roomId,command,operationId){
+ return async function handle(auth,roomId,command,operationId,compatible){
   if(!secret){const e=Error('Combate pendiente de configurar: falta la clave privada en Render.');e.status=503;throw e;}
   const identity=await fetcher(url.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:key,Authorization:auth},signal:AbortSignal.timeout(8000)});if(!identity.ok){const e=Error('Inicia sesión de nuevo.');e.status=401;throw e;}const actor=(await identity.json()).id;if(!actor)throw Error('Cuenta no válida.');
   const request=command||null,AI=require('./ai.cjs');
   for(let attempt=0;attempt<5;attempt++){
    const load=await rpc('hemicycle_combat_load',{p_room_id:roomId,p_actor:actor,p_operation_id:operationId||null,p_request:request}),state=load.state||E.initial(load.mode||'normal');
+   if(compatible&&!compatible(state))throw Object.assign(Error('Actualiza Hemiciclo para continuar esta partida online. Contiene cromos de la nueva ampliación.'),{status:503,code:'CATALOG_UPDATE_REQUIRED'});
    if(load.processed)return resultSnapshot(load,roomId,actor);
    let context=null;if(command?.type==='ready')context=await rpc('hemicycle_combat_context',{p_room_id:roomId,p_actor:actor});
    let next=structuredClone(state);const timedOut=E.timeout(next,load.now);
