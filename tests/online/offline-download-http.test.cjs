@@ -7,6 +7,8 @@ const root=override?path.resolve(override):workspace;
 const online=name=>require(path.join(root,'_dev/online',name+'.cjs'));
 const {createServer}=online('server'),Offline=online('offline-engines'),E=online('economy');
 const staged=Offline.supports('offline12');
+const itru=Offline.supports('offline13');
+const edition=itru?'it-ru-2010-2026':'gb-de-2010-2026';
 const oldIds=new Set(require('../../_dev/online/frozen-v11/orator-catalog.js').cards.map(c=>c.id));
 const migrations=[
  '_dev/supabase/20261021_account_profiles.sql','_dev/supabase/20261021_cloud_saves.sql',
@@ -29,6 +31,7 @@ test('authenticated HTTP download, match and settlement use the same engine regi
   if(staged){
    const migration=fs.readFileSync('_dev/expansions/gb-de/release/deploy.sql','utf8');
    await db.exec(migration);await db.exec(migration);
+   if(itru){const successor=fs.readFileSync('_dev/expansions/it-ru/release/deploy.sql','utf8');await db.exec(successor);await db.exec(successor);}
    const privileges=await db.query("select has_function_privilege('anon','public.hemicycle_offline_download(uuid,text)','EXECUTE') as anon,has_function_privilege('authenticated','public.hemicycle_offline_download(uuid,text)','EXECUTE') as auth");
    a.deepEqual(privileges.rows,[{anon:false,auth:false}]);
   }
@@ -49,7 +52,7 @@ test('authenticated HTTP download, match and settlement use the same engine regi
   const base='http://127.0.0.1:'+server.address().port;
   async function call(path,body,token='test-session',includeEdition=true){
    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json',Origin:'https://hemicycle.online'};
-   if(staged&&includeEdition)headers['X-Hemicycle-Catalog']='gb-de-2010-2026';
+   if(staged&&includeEdition)headers['X-Hemicycle-Catalog']=edition;
    const response=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(body)});
    return {status:response.status,data:await response.json()};
   }
@@ -59,7 +62,7 @@ test('authenticated HTTP download, match and settlement use the same engine regi
   a.ok(newest,'latest published client rules are downloadable');
   a.deepEqual((await call('/offline/tickets',{rules:'offline11'})).data,newest,'retries reuse unused preparations');
   a.ok((await call('/offline/tickets',{})).data.every(ticket=>ticket.rules==='offline1'));
-  const invalidRules=staged?['offline13']:['offline12'];
+  const invalidRules=[itru?'offline14':staged?'offline13':'offline12'];
   for(const rules of invalidRules.concat(['__proto__','toString',{},['offline11'],11]))a.equal((await call('/offline/tickets',{rules})).status,400);
   a.deepEqual(await saved(),before,'downloading/rejecting rules never changes resources');
   const ticket=newest[0],engine=Offline.forTicket(ticket),AI=require('../../_dev/online/ai.cjs');
@@ -78,11 +81,11 @@ test('authenticated HTTP download, match and settlement use the same engine regi
   }
   const foreign=await call('/offline/settle',settle,'other-session');a.equal(foreign.status,409);a.equal(foreign.data.code,'OFFLINE_TICKET_UNAVAILABLE');a.equal(foreign.data.fs,undefined);
   if(staged){
-   a.equal(Offline.versions.at(-1),'offline12');
+   a.equal(Offline.versions.at(-1),itru?'offline13':'offline12');
    const health=await (await fetch(base+'/health')).json();
-   a.equal(health.catalogEdition,'gb-de-2010-2026');a.equal(health.catalogOrators,1767);
+   a.equal(health.catalogEdition,edition);a.equal(health.catalogOrators,itru?2636:1767);
    const catalog=require(path.join(root,'js/orator-catalog.js'));
-   const newOrators=catalog.cards.filter(c=>!oldIds.has(c.id));
+   const newOrators=catalog.cards.filter(c=>!oldIds.has(c.id)&&['GB','DE'].includes(c.country));
    a.equal(newOrators.length,868);
    const art=require(path.join(root,'js/orator-art.js'));
    const oldPortrait=[...oldIds].find(id=>art[id]?.columns===1&&!fs.existsSync(path.join(root,'cards',id+'.webp')));

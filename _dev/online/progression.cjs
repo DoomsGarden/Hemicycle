@@ -20,6 +20,6 @@ function progress(profile,state,side,now,random=()=>crypto.randomInt(0,0x1000000
  // transaction commits the capped extra XP and saved boost in the same lock.
  const xpGain=XP.add(updated,baseXP),boostXPGain=XP.add(updated,boost.bonusXP);
  boost.bonusXP=boostXPGain;boost.xp=xpGain+boostXPGain;
- return {xp:updated.xp,xpGain,boostXPGain,boost:state.mode==='ranked'?boost:null,victoryBoost:updated.victoryBoost||null,objectives:updated.objectives,leaderMastery:updated.leaderMastery||null,dtWins,dtGoldUnlocked:!!profile.dtGoldUnlocked||dtWins>=require('../../js/cosmetic-entitlements.js').goldWins(profile)};
+ return {xp:updated.xp,xpGain,boostXPGain,boost:state.mode==='ranked'?boost:null,victoryBoost:updated.victoryBoost||null,objectives:updated.objectives,leaderMastery:updated.leaderMastery||null,dtWins,dtGoldUnlocked:!!profile.dtGoldUnlocked||dtWins>=require('../../js/cosmetic-entitlements.js').goldWins(profile,now)};
 }
 module.exports={appearance,progress};

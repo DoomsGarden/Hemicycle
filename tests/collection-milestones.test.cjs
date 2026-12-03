@@ -9,7 +9,7 @@ test('earned old percentage milestones remain visible and claimable after the ca
  for(const [id,step,visual]of [['collection',248,{kind:'font',id:'editorial'}],['collection',496,{kind:'menu',id:'book'}],['collection',991,{kind:'mat',id:'imperial'}],['legendary',51,{kind:'back',id:'imperial'}],['legendary',101,{kind:'coin',id:'imperial'}]]){
   const result=O.claimAchievement(p,expanded,id,step);a.deepEqual(result.reward.cosmetics,[visual]);a.equal(result.reward.fs,50+step);p.objectives=result.state;P.grant(p,result.reward.cosmetics,P.cutoff);a.deepEqual(O.validate(p.objectives),p.objectives);a.throws(()=>O.claimAchievement(p,expanded,id,step),/no disponible/);
  }
- a.equal(p.objectives.collectionCatalog.total,1859);a.equal(p.objectives.collectionCatalog.legendary,187);
+ a.equal(p.objectives.collectionCatalog.total,2728);a.equal(p.objectives.collectionCatalog.legendary,225);
 });
 test('already claimed milestones stay claimed and previously owned styles are not granted twice',()=>{
  const p=oldProfile();p.objectives.claimed.push('collection/991','legendary/101');P.grant(p,[{kind:'mat',id:'imperial'},{kind:'coin',id:'imperial'}],P.cutoff);p.objectives=O.snapshot(p,expanded);
@@ -17,7 +17,7 @@ test('already claimed milestones stay claimed and previously owned styles are no
 });
 test('a new-edition profile receives the new thresholds and cannot claim historical rewards',()=>{
  const p={w:0,l:0,elo:0,fs:0,album:C.cards.map(c=>c.id),actionAlbum:A.cards.map(c=>c.id),appearance:P.fresh(P.cutoff)};p.objectives=O.snapshot(p,expanded);
- const collection=O.achievements(p,expanded).find(x=>x.id==='collection');a.ok(!collection.steps.includes(248));a.ok(!collection.steps.includes(991));a.throws(()=>O.claimAchievement(p,expanded,'collection',991),/no disponible/);a.throws(()=>O.claimAchievement(p,expanded,'legendary',101),/no disponible/);a.deepEqual(O.claimAchievement(p,expanded,'collection',465).reward.cosmetics,[{kind:'font',id:'editorial'}]);
+ const collection=O.achievements(p,expanded).find(x=>x.id==='collection');a.ok(!collection.steps.includes(248));a.ok(!collection.steps.includes(991));a.throws(()=>O.claimAchievement(p,expanded,'collection',991),/no disponible/);a.throws(()=>O.claimAchievement(p,expanded,'legendary',101),/no disponible/);a.deepEqual(O.claimAchievement(p,expanded,'collection',682).reward.cosmetics,[{kind:'font',id:'editorial'}]);
 });
 test('crossing an old threshold with a new-edition purchase does not retroactively earn the retired reward',()=>{
  const p=oldProfile();p.album=C.cards.slice(0,247).map(c=>c.id);p.actionAlbum=[];p.objectives.totals.collection=247;p.objectives.totals.legendary=0;

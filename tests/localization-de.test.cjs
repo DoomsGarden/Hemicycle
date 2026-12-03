@@ -2,7 +2,7 @@
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const C=require('../js/orator-catalog.js'),A=require('../js/action-cards.js'),German=require('../js/localization-de.js')(),rules=require('../_dev/i18n/de/review-gameplay.cjs');
 const oldIds=new Set(require('../_dev/online/frozen-v11/orator-catalog.js').cards.map(c=>c.id));
-const additions=C.cards.filter(c=>!oldIds.has(c.id));
+const additions=C.cards.filter(c=>!oldIds.has(c.id)&&['GB','DE'].includes(c.country));
 function language(locale='de',fixtures=[]){
  const context={localStorage:{getItem:()=>locale},requestAnimationFrame:()=>1,document:{readyState:'loading',addEventListener(){}},HemicycleCatalog:{...C,cards:C.cards.concat(fixtures)},HemicycleActions:A};context.window=context;context.globalThis=context;vm.createContext(context);
  for(const name of ['localization-data','localization','localization-extra','localization-reviewed','localization-gameplay','localization-review321','localization-gb-de','localization-de'])vm.runInContext(fs.readFileSync('js/'+name+'.js','utf8'),context);

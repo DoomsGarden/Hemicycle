@@ -140,10 +140,10 @@ function showNextSpeech(){
  }
  settleWaiters();
 }
-function phrase(host,d,from,to,kind,quiet){
+function phrase(d,from,to,kind,quiet,actor){
  if(!d.quote||!from||!to)return;
- var actor=cardsOf(current)[d.uid]||(snapshot&&snapshot.game===current&&snapshot.cards[d.uid]);
- speechQueue.push({game:current,data:Object.assign({},d),sourceCardId:actor&&actor.card.id,from:from,to:to,kind:kind,quiet:quiet});
+ var sourceCardId=actor&&(actor.card.k||actor.card.id);
+ speechQueue.push({game:current,data:Object.assign({},d),sourceCardId:sourceCardId,from:from,to:to,kind:kind,quiet:quiet});
  if(!speech)showNextSpeech();
 }
 function restoreBoards(saved){['p','e'].forEach(function(side,i){var el=document.querySelector('[data-tutorial="'+(side==='p'?'player':'enemy')+'"]');if(el&&saved[i]!==null)el.innerHTML=saved[i];});if(hooks.refreshArt)hooks.refreshArt();}
@@ -183,8 +183,8 @@ function render(game,options){
   later(function(){if(sequence!==state)return;
    group.events.forEach(function(e){var d=e.data;if(d.uid&&!node(d.uid)){mount(d.uid,known);paintHealth(d.uid,state.health[d.uid]);}var origin=card(d.uid)||e.origin,scope=lane(d.side)||e.lane;
     if(e.type==='action'){e.points=(d.targets||[]).map(function(uid){return card(uid);}).filter(Boolean);actionEffect(host,e);}
-    if(e.type==='attack'){var attackRoute={game:game,data:d,kind:d.strong?'strong':'normal',from:origin,to:e.target},target=speechRoute(attackRoute).to;phrase(host,d,origin,target,d.strong?'strong':'normal',quiet,group.impact);var actor=node(d.uid);if(actor&&!quiet){actor.classList.remove('is-speaking');void actor.offsetWidth;actor.classList.add('is-speaking');}later(function(){if(sequence!==state)return;zasca(host,speechRoute(attackRoute).to||target,!!d.strong);},group.impact);}
-    if((e.type==='guard'||e.type==='heal')&&group.type!=='action'&&d.quote){var ownHalf=rect('.battle-backdrop.'+(d.side==='p'?'player':'enemy')),local=ownHalf&&origin?{x:origin.x,y:ownHalf.y}:origin;phrase(host,d,origin,local,e.type,quiet,group.impact);}
+    if(e.type==='attack'){var attackRoute={game:game,data:d,kind:d.strong?'strong':'normal',from:origin,to:e.target},target=speechRoute(attackRoute).to;phrase(d,origin,target,d.strong?'strong':'normal',quiet,known[d.uid]||(saved&&saved.cards[d.uid]));var actor=node(d.uid);if(actor&&!quiet){actor.classList.remove('is-speaking');void actor.offsetWidth;actor.classList.add('is-speaking');}later(function(){if(sequence!==state)return;zasca(host,speechRoute(attackRoute).to||target,!!d.strong);},group.impact);}
+    if((e.type==='guard'||e.type==='heal')&&group.type!=='action'&&d.quote){var ownHalf=rect('.battle-backdrop.'+(d.side==='p'?'player':'enemy')),local=ownHalf&&origin?{x:origin.x,y:ownHalf.y}:origin;phrase(d,origin,local,e.type,quiet,known[d.uid]||(saved&&saved.cards[d.uid]));}
     if(e.type==='turn'){var hud=document.querySelector('.battle-hud'),r=hud&&hud.getBoundingClientRect();effect(host,'turn-announcement '+(d.side==='p'?'own':'rival'),r?{x:r.left+r.width/2,y:r.top-14}:null,d.side==='p'?'Tu turno':'Turno rival');}
    });
   },group.start);

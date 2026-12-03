@@ -1,0 +1,71 @@
+{
+  "id": "./",
+  "name": "Гемицикл: Лицом к лицу",
+  "short_name": "Гемицикл",
+  "description": "Независимая карточная игра о политической стратегии. Ораторов: 2636. Карт действий: 92. Пошаговые дебаты до 100 голосов.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#070b16",
+  "theme_color": "#0a0e18",
+  "lang": "ru-RU",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "games"
+  ],
+  "dir": "ltr",
+  "screenshots": [
+    {
+      "src": "docs/media/install/inicio.webp?v=34.0.0.0-promos1",
+      "sizes": "786x1702",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Главный экран и меню"
+    },
+    {
+      "src": "docs/media/install/combate.webp?v=34.0.0.0-promos1",
+      "sizes": "786x1702",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Пошаговые дебаты"
+    },
+    {
+      "src": "docs/media/install/coleccion.webp?v=34.0.0.0-promos1",
+      "sizes": "786x1702",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Коллекция ораторов и фильтры"
+    },
+    {
+      "src": "docs/media/install/combate-horizontal.webp?v=34.0.0.0-promos1",
+      "sizes": "1688x780",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Дебаты в горизонтальном режиме"
+    }
+  ]
+}

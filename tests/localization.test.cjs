@@ -5,6 +5,8 @@ for(const locale of ['en','fr'])test(locale+' preserves symbols, original Englis
  const I=language(locale);for(const symbol of ['×','‹','›','+','−','/','389','49'])a.equal(I.t(symbol),symbol);
  a.equal(I.t('Clasificatoria · Temporada 1'),locale==='en'?'Ranked · Season 1':'Classé · Saison 1');a.equal(I.t('Elo'),'Elo');
  a.equal(I.t('Cromos'),locale==='en'?'Cards':'Cartes');a.equal(I.t('TdP'),locale==='en'?'STP':'PP');a.equal(I.t('V / D'),locale==='en'?'W / L':'V / D');a.equal(I.quote("You're fired!"),"You're fired!");a.equal(I.t('Pedro Sánchez'),'Pedro Sánchez');a.notEqual(I.quote('No voy a ceder'),'No voy a ceder');
+ const mixedQuote='Relaxing cup of café con leche';
+ a.equal(I.quote(mixedQuote,'ana-botella',2),mixedQuote);
  for(const row of JSON.parse(fs.readFileSync('_dev/i18n/help-reviewed-v32.json','utf8')))a.equal(I.t(row[0]),row[locale==='en'?1:2]);
  a.equal(I.t('Vence con distintas doctrinas'),locale==='en'?'Win with different doctrines':'Gagnez avec différentes doctrines');
 });

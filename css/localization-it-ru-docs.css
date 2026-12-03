@@ -1,0 +1,35 @@
+.document-language {
+ display:flex;
+ align-items:center;
+ gap:.4rem;
+ flex-wrap:wrap;
+ font-size:.9em;
+}
+.document-language select {
+ font:inherit;
+ color:inherit;
+ background:#101b30;
+ border:1px solid #8a7451;
+ border-radius:.35rem;
+ padding:.35rem;
+ min-height:40px;
+}
+.legal-language-note {
+ padding:.5rem .8rem;
+}
+.legal-language-note p {
+ margin:.25rem 0;
+}
+.orator-card summary .source-flag {
+ object-fit:contain;
+ padding:.25rem;
+}
+@media (max-width:540px) {
+ .source-header,.legal-header {
+  flex-wrap:wrap;
+ }
+ .source-header .brand {
+  max-width:100%;
+  min-width:0;
+ }
+}

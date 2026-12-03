@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/media/readme-banner.jpg?v=20261122-promos1" alt="Hemiciclo: Tu gabinete. Tu estrategia. Capturas reales del juego de colección y combates por turnos." width="100%">
+  <img src="docs/media/readme-banner.jpg?v=34.0.0.0-promos1" alt="Hemiciclo: Tu gabinete. Tu estrategia. Capturas reales del juego de colección y combates por turnos." width="100%">
 </p>
 
 <p align="center">
-  <strong>1.767 oradores · 92 acciones · Un debate por ganar</strong><br>
+  <strong>2.636 oradores · 92 acciones · Un debate por ganar</strong><br>
   Juego de colección y estrategia por turnos, ambientado en la política.
 </p>
 
@@ -16,36 +16,36 @@
 
 Forma un gabinete de **ocho oradores**, elige a tu líder y añade **cuatro cartas de acción distintas**. Presenta tus cromos en la Tribuna, aprovecha sus doctrinas y decide cuándo atacar, defender o recuperar fuerzas. Tu objetivo: **alcanzar 100 votos**.
 
-Hemiciclo está en **prelanzamiento**, versión **v33.0.0.1**. Puedes jugar en el navegador de móvil u ordenador y añadirlo a la pantalla de inicio cuando tu navegador lo permita. La interfaz cuenta con ajustes de texto, iconos y sonido, tutoriales y prácticas sin riesgo para tu colección.
+Hemiciclo está en **prelanzamiento**, versión **v34.0.0.0**. Puedes jugar en el navegador de móvil u ordenador y añadirlo a la pantalla de inicio cuando tu navegador lo permita. La interfaz cuenta con ajustes de texto, iconos y sonido, tutoriales y prácticas sin riesgo para tu colección.
 
-Gran Bretaña y Alemania se incorporan con **868 oradores nuevos**. Sus cartas aparecen en los sobres generales y en los de su país. Cada ficha reúne el cargo documentado y las fuentes de sus intervenciones en **Contexto y trayectoria**.
+Italia y Rusia se incorporan con **869 oradores nuevos**. Sus cromos aparecen en los sobres generales y en los de su país. Desde cada ficha se pueden consultar las fuentes de sus intervenciones.
 
 La revisión de **v33.0.0.1** corrige el título de entrada en los cuatro idiomas y la presentación tras usar cartas de acción. Al concluir una partida, el resultado da paso a las recompensas verificadas. Si la aplicación se cierra justo al terminar, conserva el resultado para recuperarlo.
 
 Desde **Perfil → Editar perfil** puedes combinar menú, tapete, reverso y moneda, además de ocho opciones de tipografía. El nivel de experiencia y el Elo se calculan por separado.
 
 <p align="center">
-  <img src="docs/media/profile-v11/profile.png?v=20261122-promos1" alt="Perfil de Hemiciclo con nivel, experiencia y estadísticas" width="32%">
-  <img src="docs/media/profile-v11/editor.png?v=20261122-promos1" alt="Editor actual: seis menús, ocho opciones de tipografía y cuatro elecciones visuales independientes" width="32%">
+  <img src="docs/media/profile-v11/profile.png?v=34.0.0.0-promos1" alt="Perfil de Hemiciclo con nivel, experiencia y estadísticas" width="32%">
+  <img src="docs/media/profile-v11/editor.png?v=34.0.0.0-promos1" alt="Editor actual: seis menús, ocho opciones de tipografía y cuatro elecciones visuales independientes" width="32%">
 </p>
 
 <p align="center">
-  <a href="press/google-play/es-ES/02-combate.png"><img src="docs/media/promos/02-combate.jpg?v=20261122-promos1" alt="Combate actual: tapetes independientes de jugador y rival, estados visibles y objetivo de 100 votos" width="31%"></a>
-  <a href="press/google-play/es-ES/03-coleccion.png"><img src="docs/media/promos/03-coleccion.jpg?v=20261122-promos1" alt="Colecciona 1.767 oradores con rasgos y frases propios" width="31%"></a>
-  <a href="press/google-play/es-ES/01-inicio.png"><img src="docs/media/promos/01-inicio.jpg?v=20261122-promos1" alt="Inicio de Hemiciclo con el hemiciclo y sus cromos" width="31%"></a>
+  <a href="press/google-play/es-ES/02-combate.png"><img src="docs/media/promos/02-combate.jpg?v=34.0.0.0-promos1" alt="Combate actual: tapetes independientes de jugador y rival, estados visibles y objetivo de 100 votos" width="31%"></a>
+  <a href="press/google-play/es-ES/03-coleccion.png"><img src="docs/media/promos/03-coleccion.jpg?v=34.0.0.0-promos1" alt="Colecciona 2.636 oradores con rasgos y frases propios" width="31%"></a>
+  <a href="press/google-play/es-ES/01-inicio.png"><img src="docs/media/promos/01-inicio.jpg?v=34.0.0.0-promos1" alt="Inicio de Hemiciclo con el hemiciclo y sus cromos" width="31%"></a>
 </p>
 
 <details>
 <summary><strong>Más imágenes: gabinete, sobres, Liga y Mercado</strong></summary>
 
 <p align="center">
-  <a href="press/google-play/es-ES/04-gabinete.png"><img src="docs/media/promos/04-gabinete.jpg?v=20261122-promos1" alt="Gabinete con ocho oradores y cuatro acciones" width="23%"></a>
-  <a href="press/google-play/es-ES/05-sobres.png"><img src="docs/media/promos/05-sobres.jpg?v=20261122-promos1" alt="Selector de sobres por país" width="23%"></a>
-  <a href="press/google-play/es-ES/06-liga.png"><img src="docs/media/promos/06-liga.jpg?v=20261122-promos1" alt="Compite en la Liga de los 30" width="23%"></a>
-  <a href="press/google-play/es-ES/07-mercado.png"><img src="docs/media/promos/07-mercado.jpg?v=20261122-promos1" alt="Venta a la máquina e inventario del Mercado" width="23%"></a>
+  <a href="press/google-play/es-ES/04-gabinete.png"><img src="docs/media/promos/04-gabinete.jpg?v=34.0.0.0-promos1" alt="Gabinete con ocho oradores y cuatro acciones" width="23%"></a>
+  <a href="press/google-play/es-ES/05-sobres.png"><img src="docs/media/promos/05-sobres.jpg?v=34.0.0.0-promos1" alt="Selector de sobres por país" width="23%"></a>
+  <a href="press/google-play/es-ES/06-liga.png"><img src="docs/media/promos/06-liga.jpg?v=34.0.0.0-promos1" alt="Compite en la Liga de los 30" width="23%"></a>
+  <a href="press/google-play/es-ES/07-mercado.png"><img src="docs/media/promos/07-mercado.jpg?v=34.0.0.0-promos1" alt="Venta a la máquina e inventario del Mercado" width="23%"></a>
 </p>
 
-Capturas actualizadas de **v33.0.0.1**, con progreso de demostración, tapetes adaptados y menús personalizables. [Ver el material promocional y descargar las siete capturas](press/README.md).
+Capturas actualizadas de **v34.0.0.0**, con progreso de demostración, tapetes adaptados y menús personalizables. [Ver el material promocional y descargar las siete capturas](press/README.md).
 
 </details>
 
@@ -86,7 +86,7 @@ Los escaños base son **1 / 2 / 3 / 4** para comunes, raros, especiales y legend
 
 Tienes **tres huecos de Tribuna**. La mano reserva espacio para dos oradores y una acción disponible; las cartas restantes esperan en el mazo. Cada orador puede intervenir **una vez por turno propio**.
 
-- **Ataque normal:** usa el Zasca actual del cromo. Los 1.767 oradores tienen una habilidad, con activación como máximo una vez cada dos turnos propios. Hay 14 efectos de presión, protección o utilidad. Cada cromo admite un estado: un negativo puede sustituir un positivo rival, y los beneficios propios no limpian estados del adversario. Toca su icono para consultar el efecto y la duración. La ficha de Colección explica su habilidad. Ventanilla rápida recupera antes una carta de acción de apoyo al azar, una vez por turno propio y jugador; no acorta la curación del orador. Llamada al suplente roba el orador de menor coste del mazo, de cualquier rareza, respetando el máximo de dos en mano y una activación por turno propio.
+- **Ataque normal:** usa el Zasca actual del cromo. Los 2.636 oradores tienen una habilidad, con activación como máximo una vez cada dos turnos propios. Hay 14 efectos de presión, protección o utilidad. Cada cromo admite un estado: un negativo puede sustituir un positivo rival, y los beneficios propios no limpian estados del adversario. Toca su icono para consultar el efecto y la duración. La ficha de Colección explica su habilidad. Ventanilla rápida recupera antes una carta de acción de apoyo al azar, una vez por turno propio y jugador; no acorta la curación del orador. Llamada al suplente roba el orador de menor coste del mazo, de cualquier rareza, respetando el máximo de dos en mano y una activación por turno propio.
 - **Ataque fuerte:** causa el 150 % del Zasca, redondeado hacia arriba, y cuesta un punto de Aguante. Su oportunidad aparece en el tercer turno propio del cromo en mesa y después cada tres turnos; si no la usas, debes esperar al siguiente ciclo.
 - **Defensa o curación:** bajo la tercera frase tienes el escudo y la cruz como botones directos. La defensa reduce a la mitad el próximo golpe; la curación recupera la mitad del Aguante perdido, con un mínimo de tres y sin superar su máximo. Tras curarse, ese orador deja pasar un turno propio completo antes de volver a curarse.
 - **Cartas de acción:** puedes usar una por turno. Su coste base máximo es de **6 TdP** para partidas nuevas. No ocupan hueco de orador. Consulta su coste, objetivo, recuperación y posibles límites antes de activarlas.

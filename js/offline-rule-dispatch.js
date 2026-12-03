@@ -5,9 +5,9 @@
  else root.HemicycleOfflineRuleDispatch=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
- var versions=['offline1','offline2','offline3','offline4','offline5','offline6','offline7','offline8','offline9','offline10','offline11','offline12'];
+ var versions=['offline1','offline2','offline3','offline4','offline5','offline6','offline7','offline8','offline9','offline10','offline11','offline12','offline13'];
  function current(engines){
-  return ['offline12','offline11','offline10','offline9'].find(function(version){return Object.hasOwn(engines,version)&&engines[version];});
+  return ['offline13','offline12','offline11','offline10','offline9'].find(function(version){return Object.hasOwn(engines,version)&&engines[version];});
  }
  function create(engines,version){
   version=version||current(engines);

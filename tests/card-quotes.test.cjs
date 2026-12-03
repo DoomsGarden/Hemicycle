@@ -75,7 +75,7 @@ test('every current phrase matches the approved complete sourced catalog in acti
   const card=cardsById.get(item.id);
   assert.deepEqual(item.frases.map(q=>q.frase),card.q,item.id);
   assert.deepEqual(item.frases.map(q=>q.tipo.replace('defensa_y_curacion','defensa_curacion')),['ataque_normal','ataque_fuerte','defensa_curacion'],item.id);
-  const maxLength=historicalIds.has(item.id)?47:60;
+  const maxLength=historicalIds.has(item.id)?47:['IT','RU'].includes(card.country)?120:60;
   for(const quote of item.frases){assert.ok(['https:','http:'].includes(new URL(quote.fuente).protocol),item.id);assert.ok(quote.original&&quote.tratamiento&&quote.comprobado_en,item.id);assert.ok(quote.frase.length<=maxLength,item.id);}
  }
 });

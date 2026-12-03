@@ -46,6 +46,6 @@ test('browser and server dispatch select the exact historical or current engine 
 
 test('download negotiation preserves absent-version legacy clients and rejects unknown versions',async()=>{
  const calls=[],service=require('../_dev/online/economy-service.cjs').create({url:'https://example.supabase.co',key:'public',secret:'test',fetcher:async(url,options)=>{if(url.endsWith('/auth/v1/user'))return {ok:true,json:async()=>({id:'actor'})};calls.push(JSON.parse(options.body));return {ok:true,json:async()=>[]};}});
- for(const rules of [undefined,'offline1','offline2','offline3','offline4','offline5','offline6','offline7','offline8','offline9','offline10','offline11','offline12']){await service('Bearer test','/offline/tickets','POST',{rules});a.equal(calls.at(-1).p_rules,rules||'offline1');}
+ for(const rules of [undefined,...dispatch.versions]){await service('Bearer test','/offline/tickets','POST',{rules});a.equal(calls.at(-1).p_rules,rules||'offline1');}
  const count=calls.length;await a.rejects(service('Bearer test','/offline/tickets','POST',{rules:'offline-does-not-exist'}),e=>e.status===400);a.equal(calls.length,count);
 });

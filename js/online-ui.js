@@ -3,12 +3,13 @@
 'use strict';
 function create(api){
  const host=document.getElementById('onlineRoot'),base=api.base;
+ const catalogEdition=()=>root.HemicycleCatalog?.expansions?.at(-1);
  let opened=false,busy=false,poll=null,directory=null,room=null,pending=null,viewer=null,epoch=0,previousFocus=null,autoRoom=null,mode='normal',queue=null,preview=false,aiPending=null,lastPresence=0,progress=null,searchEpoch=null;
  host.innerHTML='<div class="online-shade" hidden><section class="online-dialog" role="dialog" aria-modal="true" aria-labelledby="online-title"><header><h2 id="online-title">Jugadores</h2><button type="button" data-online="close" aria-label="Cerrar partidas online">×</button></header><div class="online-body"><p id="online-message" role="status" aria-live="polite"></p><div id="online-controls"></div><section id="combat" hidden><p id="combat-message" role="status"></p><div class="combat-tools"><button type="button" id="combat-retry">Actualizar / reintentar</button><button type="button" id="combat-close">Volver a jugadores</button></div><div id="combat-content"></div></section></div></section></div>';
  const $=id=>document.getElementById(id),node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const message=text=>{$('online-message').textContent=text;};
  const modeName=()=>({normal:'Normal · 90 s',rapida:'Rápida · 60 s',ranked:'Clasificatoria · por Elo',liga:'Liga · contra IA'})[mode];
- const combat=HemicycleTestCombat.create({base,initialCabinet:api.cabinet,artURL:new URL('assets/actions/art-atlas.png',location.href).href,
+ const combat=HemicycleTestCombat.create({base,catalogEdition,initialCabinet:api.cabinet,artURL:new URL('assets/actions/art-atlas.png',location.href).href,
   onVisibility(active){host.classList.toggle('combat-active',active);$('online-title').textContent=active?'Partida online':'Jugadores';},
   onFinished(id){if(room?.id===id){room={...room,status:'finished'};queue=null;rememberRoom();}},
   renderPreparation:api.preparation?function(state,controls){opened=false;clearInterval(poll);host.querySelector('.online-shade').hidden=true;$('app').inert=false;$('app').removeAttribute('aria-hidden');return api.preparation(state,controls);}:null,
@@ -47,7 +48,8 @@ function create(api){
   if(!opened)throw Error('La ventana se ha cerrado. La operación pendiente se comprobará al volver.');
   setPhase(path==='/ai'?'Preparando partida…':path==='/queue'?'Buscando rival…':path.startsWith('/rooms')?'Comprobando la sala…':'Consultando jugadores…');
   const account=api.account(),ticket=epoch;if(!account)throw Error('Inicia sesión.');
-  const response=await fetch(base+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+account.accessToken,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(65000)}),data=await response.json();
+  const edition=catalogEdition();
+  const response=await fetch(base+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+account.accessToken,...(body?{'Content-Type':'application/json'}:{}),...(edition?{'X-Hemicycle-Catalog':edition}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(65000)}),data=await response.json();
   if(ticket!==epoch||api.account()?.userId!==account.userId){if(path==='/queue'&&body&&api.account()?.userId===account.userId){if(data.status==='waiting'&&searchEpoch!==epoch)fetch(base+'/queue/cancel',{method:'POST',headers:{Authorization:'Bearer '+account.accessToken,'Content-Type':'application/json'},body:'{}',keepalive:true}).catch(()=>{});else if(data.status==='matched'&&data.room){room=data.room;rememberRoom();}}throw Error('La sesión ha cambiado.');}
   if(!response.ok)throw Error(response.status===401?'Inicia sesión de nuevo.':data.error||'No se pudo conectar.');return data;
  }

@@ -13,4 +13,22 @@ test('downloaded replay agrees with uninterrupted play, rejects illegal or forge
 
 test('AI keeps stamina when a strong attack cannot remove any extra empty-bench votes',()=>{const s=play(game()),p=s.players[s.side],c=p.field[0];p.turn=3;c.enteredTurn=1;p.hand=[];p.tdp=0;s.players[1-s.side].field=[];s.players[1-s.side].votes=20;assert.equal(E.strong(p,c),true);assert.equal(AI.choose(s,s.side,0).variant,'normal');});
 
-test('verified competitive wins retain and advance edition milestones without trusting client flags',()=>{const P=require('../_dev/online/progression.cjs'),s=game();s.mode='ranked';s.status='finished';s.winner=0;s.players[0].leader='donald-trump';const profile={fs:1500,album:ids,w:10,l:0,elo:0,dtWins:9,dtGoldUnlocked:false};const next=P.progress(profile,s,0,Date.now());assert.equal(next.dtWins,10);assert.equal(next.dtGoldUnlocked,true);s.mode='normal';assert.equal(P.progress(profile,s,0,Date.now()).dtWins,9);});
+test('verified wins use the settlement date for the golden edition and preserve existing unlocks',()=>{
+ const {progress}=require('../_dev/online/progression.cjs'),{cutoff}=require('../js/cosmetic-entitlements.js');
+ const s=game();
+ s.mode='ranked';
+ s.status='finished';
+ s.winner=0;
+ s.players[0].leader='donald-trump';
+ const profile={fs:1500,album:ids,w:10,l:0,elo:0,dtWins:9,dtGoldUnlocked:false};
+ for(const [now,previousWins,unlocked] of [[cutoff-1,9,true],[cutoff,9,false],[cutoff,999,true]]){
+  const next=progress({...profile,dtWins:previousWins},s,0,now,()=>0.25);
+  assert.equal(next.dtWins,previousWins+1);
+  assert.equal(next.dtGoldUnlocked,unlocked);
+ }
+ assert.equal(progress({...profile,dtWins:10,dtGoldUnlocked:true},s,0,cutoff,()=>0.25).dtGoldUnlocked,true);
+ s.mode='normal';
+ const casual=progress(profile,s,0,cutoff-1,()=>0.25);
+ assert.equal(casual.dtWins,9);
+ assert.equal(casual.dtGoldUnlocked,false);
+});
