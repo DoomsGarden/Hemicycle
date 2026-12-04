@@ -10,9 +10,11 @@ El sonido admite volumen maestro, niveles independientes de música y efectos, i
 
 ## Música del menú y del combate en v34.0.0.1
 
-En **Opciones → Sonido → Música del menú** se puede elegir el tema de cámara o uno de los cuatro temas festivos. **Automática** usa el calendario editorial si hay un tema vigente. La elección se guarda en el dispositivo y respeta los controles de volumen y silencio.
+En **Opciones → Sonido → Música del menú** se puede elegir entre once temas. **Automática** usa el calendario editorial si hay un tema vigente. La elección se guarda en el dispositivo y respeta los controles de volumen y silencio.
 
-En `flow-review2/full` están las tomas completas del tema de cámara y los cuatro arreglos festivos «Lumbre de Navidad», «Vals de las doce», «Primer farol» y «Coplas de la tribuna». Cada bucle conserva la composición, con un fundido breve entre la cadencia y el principio. Los cortes originales sirven de respaldo si la toma completa no está disponible.
+El tema habitual es «Entre escaños». Los temas festivos son «Noche de panderetas» (Navidad), «Vals a contrarreloj» (Año Nuevo), «Primer farol» (Año Nuevo Lunar) y «Coplas de la tribuna» (Carnaval).
+
+El selector también incluye «Pulso de bancada», «Moción de medianoche», «Distrito neón», «La última sesión», «Quórum en movimiento» y «Turno de réplica». Las tomas completas están en `flow-review2/full`. Cada bucle conserva la composición y enlaza la cadencia con el comienzo. Preparar el juego sin conexión descarga también estas pistas.
 
 En esa misma carpeta, «La votación decisiva II» usa dos capas sincronizadas a partir de la toma completa. La cadencia enlaza con la entrada en un bucle de 2 minutos y 29,08 segundos. El acompañamiento suena durante la partida y el coro entra progresivamente durante 1,5 segundos cuando se superan los 50 votos. Los siete efectos adicionales proceden de la síntesis original de Veritas.
 

@@ -14,8 +14,18 @@
  var fullEdition=edition&&new URL('full/',edition).href;
  var seasonalTracks={winter_holiday:'menu-navidad',new_year:'menu-ano-nuevo',lunar_new_year:'menu-ano-nuevo-lunar',carnival:'menu-carnaval'};
  var menuChoices={
-  auto:'Automática', 'menu-camara':'Tema de cámara', 'menu-navidad':'Navidad',
-  'menu-ano-nuevo':'Año Nuevo', 'menu-ano-nuevo-lunar':'Año Nuevo Lunar', 'menu-carnaval':'Carnaval'
+  auto:{label:'Automática'},
+  'menu-camara':{label:'Tema de cámara',title:'Entre escaños',file:'menu-entre-escanos',sample:true},
+  'menu-navidad':{label:'Navidad',title:'Noche de panderetas',file:'menu-noche-de-panderetas',sample:true},
+  'menu-ano-nuevo':{label:'Año Nuevo',title:'Vals a contrarreloj',file:'menu-vals-a-contrarreloj',sample:true},
+  'menu-ano-nuevo-lunar':{label:'Año Nuevo Lunar',title:'Primer farol',sample:true},
+  'menu-carnaval':{label:'Carnaval',title:'Coplas de la tribuna',sample:true},
+  'menu-pulso-de-bancada':{label:'Rock alternativo',title:'Pulso de bancada'},
+  'menu-mocion-de-medianoche':{label:'Blues-rock',title:'Moción de medianoche'},
+  'menu-distrito-neon':{label:'Retrowave',title:'Distrito neón'},
+  'menu-la-ultima-sesion':{label:'Retrowave',title:'La última sesión'},
+  'menu-quorum-en-movimiento':{label:'House melódico',title:'Quórum en movimiento'},
+  'menu-turno-de-replica':{label:'Breakbeat melódico',title:'Turno de réplica'}
  };
  var calendar=edition&&root.HemicycleAudioEdition&&root.HemicycleAudioEdition.menuEvents;
  var menuEvents=Array.isArray(calendar)?calendar.filter(function(event){
@@ -56,9 +66,10 @@
  }
  function menuBuffer(track){
   if(!edition)return buffer('menu');
+  var choice=menuChoices[track];
   // Keep only the selected long track decoded when cycling through the options.
-  if(!fullMenu||fullMenu.track!==track)fullMenu={track:track,buffer:loadBuffer(fullEdition+track+'.mp3')};
-  return fullMenu.buffer.then(function(data){return data||buffer(track,edition);})
+  if(!fullMenu||fullMenu.track!==track)fullMenu={track:track,buffer:loadBuffer(fullEdition+(choice.file||track)+'.mp3')};
+  return fullMenu.buffer.then(function(data){return data||(choice.sample?buffer(track,edition):null);})
    .then(function(data){return data||buffer('menu-camara',edition);}).then(function(data){return data||buffer('menu');});
  }
  function startMenu(track,crossfade){
@@ -236,7 +247,12 @@
    ['Navidad','Christmas','Noël','Weihnachten','Natale','Рождество'],
    ['Año Nuevo','New Year','Nouvel An','Neujahr','Capodanno','Новый год'],
    ['Año Nuevo Lunar','Lunar New Year','Nouvel An lunaire','Mondneujahr','Capodanno lunare','Лунный Новый год'],
-   ['Carnaval','Carnival','Carnaval','Karneval','Carnevale','Карнавал']
+   ['Carnaval','Carnival','Carnaval','Karneval','Carnevale','Карнавал'],
+   ['Rock alternativo','Alternative rock','Rock alternatif','Alternative Rock','Rock alternativo','Альтернативный рок'],
+   ['Blues-rock','Blues rock','Blues rock','Bluesrock','Blues rock','Блюз-рок'],
+   ['Retrowave','Retrowave','Retrowave','Retrowave','Retrowave','Ретровейв'],
+   ['House melódico','Melodic house','House mélodique','Melodic House','House melodica','Мелодик-хаус'],
+   ['Breakbeat melódico','Melodic breakbeat','Breakbeat mélodique','Melodic Breakbeat','Breakbeat melodico','Мелодичный брейкбит']
   ];
   i18n.register(labels.map(function(row){return row.slice(0,3);}));
   ['de','it','ru'].forEach(function(code,index){
@@ -263,9 +279,11 @@
   choices.innerHTML='<legend class="audio-track-legend">Música del menú</legend>'
    +'<div class="audio-track-heading"><strong aria-hidden="true">Música del menú</strong>'
    +'<button type="button" class="btn ghost sm audio-track-back">Volver a Sonido</button></div>'
-   +'<div class="audio-track-grid">'+Object.keys(menuChoices).map(function(track){
+   +'<div class="audio-track-grid">'+Object.entries(menuChoices).map(function(entry){
+   var track=entry[0],choice=entry[1];
+   var text=choice.title?'<span translate="no" data-no-translate>'+choice.title+'</span><small>'+choice.label+'</small>':'<span>'+choice.label+'</span>';
    return '<label class="audio-track-option"><input type="radio" name="hemicycle-menu-track" value="'+track+'" data-audio-track>'
-    +'<span class="audio-track-tile"><span>'+menuChoices[track]+'</span><span class="audio-track-check" aria-hidden="true">✓</span></span></label>';
+    +'<span class="audio-track-tile"><span class="audio-track-copy">'+text+'</span><span class="audio-track-check" aria-hidden="true">✓</span></span></label>';
   }).join('')+'</div>';
   pane.append(launch,choices);
   function showTracks(open){
