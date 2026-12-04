@@ -19,7 +19,8 @@ Hemiciclo es un juego independiente de colección y estrategia política por tur
 
 ## Novedades de la versión web
 
-- La **v34.0.0.0** incorpora 869 oradores de Italia y Rusia en sobres generales y nacionales. Puedes consultar el contexto y las referencias de sus intervenciones en la ficha de cada cromo. [Notas de la versión](_dev/releases/v34.0.0.0.md)
+- La **v34.0.0.1** incorpora música nueva y un menú de Opciones con secciones plegables. En **Sonido → Música del menú** puedes elegir la pista y guardarla en este dispositivo. [Notas de la versión](_dev/releases/v34.0.0.1.md)
+- La ampliación de Italia y Rusia añadió 869 oradores en sobres generales y nacionales. Puedes consultar el contexto y las referencias de sus intervenciones en la ficha de cada cromo. [Notas de la ampliación](_dev/releases/v34.0.0.0.md)
 - El juego está disponible en español, inglés, francés, alemán, italiano y ruso. Conserva las frases pronunciadas en inglés y los fragmentos documentados en el idioma seleccionado cuando corresponde.
 - El evento de ampliación reúne **10.000 FS y doce sobres** en cinco entregas. Pueden reclamarlas las cuentas cuya primera entrada sea anterior a las **00:40 del 18 de diciembre de 2026**, hora peninsular española. Las entregas pendientes se pueden reclamar después del corte.
 

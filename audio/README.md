@@ -8,7 +8,7 @@ Los timbres de las composiciones orquestales proceden del banco TimGM6mb, interp
 
 El sonido se inicia tras una interacción, admite volumen maestro, niveles independientes de música y efectos, interruptores de ambos canales y silencio total, se suspende en segundo plano y no requiere servicios externos. Los controles están en el menú principal → Opciones: volumen maestro, efectos y música, con interruptores independientes para los dos últimos. El ambiente, si estaba configurado, sigue el canal de efectos. Los archivos se guardan para uso sin conexión. Los recursos de desarrollo no forman parte del juego publicado.
 
-## Revisión privada de la música
+## Música del menú y del combate en v34.0.0.1
 
 En **Opciones → Sonido → Música del menú** se puede elegir el tema de cámara o uno de los cuatro temas festivos. **Automática** usa el calendario editorial si hay un tema vigente. La elección se guarda en el dispositivo y respeta los controles de volumen y silencio.
 

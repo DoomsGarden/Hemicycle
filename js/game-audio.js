@@ -13,8 +13,8 @@
  var edition=revision==='flow-review2'?new URL(revision+'/',urlBase).href:null;
  var seasonalTracks={winter_holiday:'menu-navidad',new_year:'menu-ano-nuevo',lunar_new_year:'menu-ano-nuevo-lunar',carnival:'menu-carnaval'};
  var menuChoices={
-  auto:['Automática','◈'], 'menu-camara':['Tema de cámara','♫'], 'menu-navidad':['Navidad','✧'],
-  'menu-ano-nuevo':['Año Nuevo','✦'], 'menu-ano-nuevo-lunar':['Año Nuevo Lunar','☾'], 'menu-carnaval':['Carnaval','♪']
+  auto:'Automática', 'menu-camara':'Tema de cámara', 'menu-navidad':'Navidad',
+  'menu-ano-nuevo':'Año Nuevo', 'menu-ano-nuevo-lunar':'Año Nuevo Lunar', 'menu-carnaval':'Carnaval'
  };
  var calendar=edition&&root.HemicycleAudioEdition&&root.HemicycleAudioEdition.menuEvents;
  var menuEvents=Array.isArray(calendar)?calendar.filter(function(event){
@@ -187,7 +187,6 @@
  }
  function appVersion(){var screen=document.getElementById('screen');return screen&&screen.dataset.version||'';}
  function panel(){return '<header><div><small>HEMICICLO</small><h2 id="audioOptionsTitle">Opciones</h2></div><button type="button" class="audio-close" data-audio-close aria-label="Cerrar opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><div class="options-grid"><div class="audio-settings">'+[['master','Volumen maestro'],['effects','Efectos'],['music','Música']].map(function(row){var key=row[0],value=key==='master'&&prefs.muted?0:prefs[key];return '<div class="audio-setting"><div class="audio-setting-title"><label for="audio-'+key+'">'+row[1]+'</label><output data-audio-value="'+key+'">'+Math.round(value*100)+' %</output></div><div class="audio-setting-control"><input id="audio-'+key+'" type="range" min="0" max="100" value="'+Math.round(value*100)+'" data-audio-volume="'+key+'" aria-label="'+row[1]+'">'+(key==='master'?'':'<button type="button" role="switch" class="audio-toggle" data-audio-toggle="'+key+'" aria-checked="'+prefs[key+'Enabled']+'"><i aria-hidden="true"></i><span></span></button>')+'</div></div>';}).join('')+'</div>'+(typeof HemicycleUIPreferences!=='undefined'?HemicycleUIPreferences.control():'')+'</div><div class="options-actions">'+(typeof HemicycleUIPreferences!=='undefined'?HemicycleUIPreferences.riskControl():'')+(root.HemicycleLegal?'<button type="button" class="mini audio-legal-link" data-legal-open>Legal y contacto<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>':'')+'<button type="button" class="mini audio-legal-link" data-offline-resources aria-label="Preparar recursos sin conexión">Preparar sin conexión</button></div><p class="audio-remember options-download-status" data-offline-resources-status role="status"></p>'+'<p class="audio-remember options-save-hint">Guardado automático en este dispositivo.</p><footer class="options-footer"><button type="button" class="btn sm audio-done" data-audio-close>Cerrar</button><small class="audio-version">'+String(appVersion()).replace(/[^a-zA-Z0-9.\-]/g,'')+'</small></footer>';}
- var optionsPane='sound';
  var musicChoicesTranslated=false;
  function registerMusicChoices(){
   var i18n=root.HemicycleI18n;
@@ -228,15 +227,14 @@
    +'<div class="audio-track-heading"><strong aria-hidden="true">Música del menú</strong>'
    +'<button type="button" class="btn ghost sm audio-track-back">Volver a Sonido</button></div>'
    +'<div class="audio-track-grid">'+Object.keys(menuChoices).map(function(track){
-   var item=menuChoices[track];
    return '<label class="audio-track-option"><input type="radio" name="hemicycle-menu-track" value="'+track+'" data-audio-track>'
-    +'<span class="audio-track-tile"><span class="audio-track-icon" aria-hidden="true">'+item[1]+'</span>'
-    +'<span>'+item[0]+'</span></span></label>';
+    +'<span class="audio-track-tile"><span>'+menuChoices[track]+'</span><span class="audio-track-check" aria-hidden="true">✓</span></span></label>';
   }).join('')+'</div>';
   pane.append(launch,choices);
   function showTracks(open){
    choices.hidden=!open;controls.hidden=open;launch.hidden=open;
    launch.setAttribute('aria-expanded',String(open));
+   revealOptionPane(pane);
    var target=open?choices.querySelector('input:checked'):launch;
    if(target)target.focus({preventScroll:true});
   }
@@ -244,29 +242,35 @@
   choices.querySelector('.audio-track-back').addEventListener('click',function(){showTracks(false);});
   return pane;
  }
- function prepareOptions(){
+ function revealOptionPane(pane){
+  var body=pane.closest('.options-scroll');
+  var section=pane.getBoundingClientRect(),scroll=body.getBoundingClientRect();
+  if(section.top<scroll.top||section.bottom>scroll.bottom)body.scrollTop+=section.top-scroll.top;
+ }
+ function prepareOptions(expanded){
   var panel=optionsHost.querySelector('.audio-options'),grid=panel.querySelector('.options-grid'),body=document.createElement('div');body.className='options-scroll';panel.insertBefore(body,grid);body.appendChild(grid);
-  var general=document.createElement('div');general.className='options-general';['.options-actions','.options-download-status','.options-save-hint'].forEach(function(key){var item=panel.querySelector(key);if(item)general.appendChild(item);});body.appendChild(general);
+  var general=document.createElement('section');general.className='options-general';['.options-actions','.options-download-status','.options-save-hint'].forEach(function(key){var item=panel.querySelector(key);if(item)general.appendChild(item);});
   var panes={sound:addMusicChoices(grid.querySelector('.audio-settings')),reading:grid.querySelector('.reading-options'),language:grid.querySelector('.locale-options'),other:general};
-  var labels={sound:'Sonido',reading:'Lectura',language:'Idioma',other:'Otros'},nav=document.createElement('div');nav.className='options-tabs';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Opciones');
-  Object.keys(panes).forEach(function(key){if(!panes[key])return;var pane=panes[key],button=document.createElement('button');pane.dataset.optionsPane=key;pane.id='options-pane-'+key;button.type='button';button.id='options-tab-'+key;button.dataset.optionsTab=key;button.setAttribute('role','tab');button.setAttribute('aria-controls',pane.id);button.textContent=labels[key];nav.appendChild(button);});
+  var labels={sound:'Sonido',reading:'Lectura',language:'Idioma',other:'Otros'};
+  var nav=document.createElement('div');nav.className='options-sections';
   panel.insertBefore(nav,body);
-  function select(key,focus){
-   optionsPane=key;
-   nav.querySelectorAll('button').forEach(function(button){
-    var active=button.dataset.optionsTab===key;
-    button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
-    if(active&&focus)button.focus({preventScroll:true});
+  Object.entries(panes).forEach(function(entry){
+   var key=entry[0],pane=entry[1];if(!pane)return;
+   var button=document.createElement('button');
+   pane.dataset.optionsPane=key;pane.id='options-pane-'+key;pane.hidden=key!==expanded;
+   button.type='button';button.id='options-section-'+key;button.dataset.optionsSection=key;
+   button.setAttribute('aria-controls',pane.id);button.setAttribute('aria-expanded',String(!pane.hidden));
+   button.textContent=labels[key];
+   pane.setAttribute('role','region');pane.setAttribute('aria-labelledby',button.id);
+   nav.appendChild(button);grid.appendChild(pane);
+   button.addEventListener('click',function(){
+    pane.hidden=!pane.hidden;
+    button.setAttribute('aria-expanded',String(!pane.hidden));
+    body.hidden=!grid.querySelector('[data-options-pane]:not([hidden])');
+    if(!pane.hidden)revealOptionPane(pane);
    });
-   Object.keys(panes).forEach(function(k){
-    var pane=panes[k];if(!pane)return;
-    pane.hidden=k!==key;pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby','options-tab-'+k);
-   });
-   body.scrollTop=0;
-  }
-  nav.addEventListener('click',function(e){var tab=e.target.closest('[data-options-tab]');if(tab)select(tab.dataset.optionsTab,false);});
-  nav.addEventListener('keydown',function(e){var tabs=Array.from(nav.querySelectorAll('button')),at=tabs.indexOf(document.activeElement);if(at<0)return;var next=e.key==='ArrowRight'?(at+1)%tabs.length:e.key==='ArrowLeft'?(at+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(next!==null){e.preventDefault();select(tabs[next].dataset.optionsTab,true);}});
-  select(optionsPane,false);
+  });
+  body.hidden=!grid.querySelector('[data-options-pane]:not([hidden])');
  }
  function closeOptions(restore){
   if(!optionsHost||!optionsHost.firstChild)return;
@@ -274,11 +278,11 @@
   if(restore!==false){var target=optionsFocus&&optionsFocus.isConnected?optionsFocus:document.querySelector('[data-audio-open]');if(target)target.focus({preventScroll:true});}
   optionsFocus=null;
  }
- function openOptions(){
+ function openOptions(expanded){
   var app=document.getElementById('app');if(state.screen!=='menu'||!app||app.inert||document.getElementById('launchScreen'))return;
   optionsHost=document.getElementById('audioOptionsRoot');if(!optionsHost)return;
   optionsFocus=document.activeElement;app.inert=true;app.setAttribute('aria-hidden','true');
-  optionsHost.innerHTML='<div class="audio-options-shade"><section class="audio-options" role="dialog" aria-modal="true" aria-labelledby="audioOptionsTitle">'+panel()+'</section></div>';prepareOptions();refreshControls();Array.from(optionsHost.querySelectorAll('input,button')).find(function(el){return el.getClientRects().length&&!el.disabled;}).focus({preventScroll:true});
+  optionsHost.innerHTML='<div class="audio-options-shade"><section class="audio-options" role="dialog" aria-modal="true" aria-labelledby="audioOptionsTitle">'+panel()+'</section></div>';prepareOptions(expanded);refreshControls();optionsHost.querySelector('.audio-close').focus({preventScroll:true});
  }
  function sync(screen,game,result){if(screen!=='menu')closeOptions(false);state={screen:screen,game:game,result:result};reconcile();}
  function battleEvent(kind,data,game){
@@ -299,7 +303,7 @@
  document.addEventListener('click',function(e){
   var button=e.target.closest&&e.target.closest('button,[data-pick],[data-card],[data-buid],summary');if(!button||button.disabled)return;
   if(button.hasAttribute('data-audio-open')){unlock().then(function(){effect('ui');});openOptions();return;}
-  if(button.hasAttribute('data-legal-open')){closeOptions(false);document.addEventListener('hemicycle:legal-closed',function(){openOptions();},{once:true});root.HemicycleLegal.open();return;}
+  if(button.hasAttribute('data-legal-open')){closeOptions(false);document.addEventListener('hemicycle:legal-closed',function(){openOptions('other');},{once:true});root.HemicycleLegal.open();return;}
   if(button.hasAttribute('data-audio-close')){closeOptions();return;}
   if(button.hasAttribute('data-audio-toggle')){var change={};var key=button.getAttribute('data-audio-toggle')+'Enabled';change[key]=!prefs[key];unlock();set(change);return;}
   if(!button.closest('#app,#profileRoot,#cloudRoot,#launchScreen,#audioOptionsRoot'))return;

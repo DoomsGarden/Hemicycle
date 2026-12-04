@@ -19,32 +19,64 @@
 @media(max-height:500px) and (min-width:600px){.audio-version{grid-column:1/-1;margin-top:0}}
 
 /* Opciones admite nuevos apartados sin recortar controles en pantallas pequeñas. */
-.audio-options{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .audio-legal-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;gap:10px;margin:0 0 14px;padding:10px 12px;grid-column:1/-1;text-align:left}.audio-legal-link svg{width:18px;height:18px;flex-shrink:0}
 
-.options-tabs {
+.options-sections {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   flex: 0 0 auto;
-  gap: 5px;
+  gap: 6px;
 }
 
-.options-tabs button {
-  min-height: 44px;
-  padding: 5px 4px;
+.options-sections button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
   border: 1px solid var(--skin-metal,#55647c);
   border-radius: 7px;
   background: var(--skin-fill,#102138);
   color: var(--skin-ink,#e5edf9);
-  font-size: calc(12px * var(--ui-text-scale,1));
+  font-size: calc(13px * var(--ui-text-scale,1));
+  text-align: start;
   overflow-wrap: anywhere;
 }
 
-.options-tabs button[aria-selected="true"] {
+.options-sections button::after {
+  content: '';
+  flex: 0 0 5px;
+  height: 5px;
+  margin-right: 2px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.options-sections button[aria-expanded="true"] {
   border-color: var(--skin-title,#d4bd88);
   background: var(--skin-button-fill,#dac18c);
   color: var(--skin-button-ink,#152030);
   box-shadow: inset 0 0 0 1px #fff3;
+}
+
+.options-sections button[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(225deg);
+}
+
+#audioOptionsRoot .audio-options-shade {
+  --options-inset-top: max(10px, var(--safe-top, 0px));
+  --options-inset-bottom: max(10px, var(--safe-bottom, 0px));
+  padding: var(--options-inset-top) max(10px, var(--safe-right, 0px))
+    var(--options-inset-bottom) max(10px, var(--safe-left, 0px));
+}
+
+html[data-menu-skin] .audio-options[role="dialog"],
+.audio-options[role="dialog"] {
+  max-height: calc(100dvh - var(--options-inset-top, 10px) - var(--options-inset-bottom, 10px));
+  overflow: hidden;
 }
 
 .audio-options .options-scroll {
@@ -58,8 +90,39 @@
 }
 
 .audio-options .options-grid {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
+  gap: 6px;
+}
+
+.audio-options .options-sound-panel {
+  grid-column: 1 / -1;
+}
+
+.audio-options .options-general .options-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.audio-options .options-general .audio-legal-link {
+  grid-column: auto;
+  justify-content: center;
+  text-align: center;
+}
+
+.audio-options .options-general [data-ui-risk-reset] {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 360px) {
+  .audio-options .options-grid > .reading-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audio-options .options-grid > .reading-options #reading-hint {
+    grid-column: 1 / -1;
+  }
 }
 
 .audio-options [hidden] {
@@ -80,17 +143,25 @@
   white-space: normal;
 }
 
+.audio-options .audio-track-back:focus-visible {
+  outline-offset: -3px;
+}
+
 .audio-track-picker {
+  position: relative;
   min-width: 0;
   margin: 0;
   padding: .4rem 0 0;
   border: 0;
+  overflow: clip;
 }
 
 .audio-track-legend {
   position: absolute;
+  inset: 0 auto auto 0;
   width: 1px;
   height: 1px;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
@@ -107,8 +178,8 @@
 
 .audio-track-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.3rem), 1fr));
-  gap: .45rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .audio-track-option {
@@ -119,31 +190,39 @@
 
 .audio-track-option input {
   position: absolute;
+  inset: 0 auto auto 0;
   width: 1px;
   height: 1px;
+  margin: 0;
+  padding: 0;
   opacity: 0;
 }
 
 .audio-track-tile {
   box-sizing: border-box;
   display: flex;
-  gap: .45rem;
+  gap: 5px;
   align-items: center;
+  justify-content: space-between;
   height: 100%;
-  min-height: 44px;
-  padding: .35rem .55rem;
+  min-height: 40px;
+  padding: 4px 7px;
   border: 1px solid #bea36a80;
   border-radius: .55rem;
   background: linear-gradient(160deg,#243452,#101a2d);
   color: #e8ecf7;
   line-height: 1.2;
+  font-size: calc(13px * var(--ui-text-scale,1));
   overflow-wrap: anywhere;
 }
 
-.audio-track-icon {
-  min-width: 1.15rem;
-  color: #efcf83;
-  text-align: center;
+.audio-track-check {
+  flex: 0 0 auto;
+  visibility: hidden;
+}
+
+.audio-track-option input:checked + .audio-track-tile .audio-track-check {
+  visibility: visible;
 }
 
 .audio-track-option:hover .audio-track-tile {
@@ -159,19 +238,62 @@
 
 .audio-track-option input:focus-visible + .audio-track-tile {
   outline: 2px solid #ffe4a0;
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 
 @media (orientation: landscape) and (min-width: 560px) {
+  .options-sections {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .options-sections button {
+    min-height: 34px;
+  }
+
   .audio-track-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .audio-track-tile {
+    min-height: 34px;
+  }
+
+  .audio-options .options-general .options-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .audio-options .options-general [data-ui-risk-reset] {
+    grid-column: auto;
   }
 }
 
 @media (orientation: landscape) and (max-height: 360px) {
+  .audio-options .options-scroll .audio-settings {
+    gap: 8px;
+    padding-block: 4px;
+  }
+
+  .audio-options .options-scroll .audio-setting,
+  .audio-options .options-scroll .audio-setting:first-child {
+    gap: 4px;
+  }
+
+  .audio-options .options-scroll .audio-setting-control {
+    gap: 3px;
+  }
+
+  .audio-options .audio-track-launch {
+    min-height: 38px;
+    margin-top: 5px;
+  }
+
   .audio-options .audio-track-back {
     min-height: 32px;
     padding-block: 4px;
+  }
+
+  .audio-track-picker {
+    padding-top: 0;
   }
 
   .audio-track-heading {
@@ -179,6 +301,7 @@
   }
 
   .audio-track-tile {
+    min-height: 32px;
     padding-block: .2rem;
   }
 }
