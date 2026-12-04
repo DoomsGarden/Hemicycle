@@ -307,6 +307,59 @@ function quote(source,cardId,position){
  return english.includes(text)||languages[locale].resolveQuote?text:t(text);
 }
 
+// The full intervention stays in the catalog and in the documentary record.
+var quoteDisplayLimit=56;
+var quoteDisplayEdits={
+ 'konstantin-kosachev':{en:[null,'…we are going to have a separate discussion on it.','…productive efforts to find a solution']},
+ 'dmitry-kozak':{es:[null,'Aquí no logramos ponernos de acuerdo.','Estamos dispuestos a mostrar los resultados…'],ru:[null,'И согласия здесь мы не можем найти…','Мы готовы предъявить результаты этой работы…']},
+ 'alexei-kudrin':{es:['Lo más importante es ver el conjunto…','han tergiversado un poco la información.','Este es el primer paso.'],ru:['Самое главное — видеть это в комплексе…','вы немного исказили информацию…','это первый шаг.']},
+ 'andrey-belousov':{es:[null,'la adhesión a la OMC se ha rodeado de muchos mitos…','Cuento con que sigamos trabajando juntos…']},
+ 'ignazio-la-russa':{es:['Me gustaría que se aplicara el mismo criterio…','…una enmienda porque no le guste a la Presidencia.','Tenemos que invertir y dedicar más recursos…']},
+ 'alessandro-cattaneo':{es:['Ha traído el insulto y la demonización…','Basta de juicios mediáticos.','…perdura, sobre todo, el diálogo ante grandes retos.'],it:["Ha portato l'insulto…",'Basta processi mediatici…',null]},
+ 'alexander-torshin':{it:[null,"…l'opzione «Contro tutti» renderà le cose più chiare."]},
+ 'natalia-poklonskaya':{es:[null,'…«Vergüenza» encaja perfectamente.'],de:[null,'…„Schande“ passt genau.']},
+ 'michele-gubitosa':{es:[null,null,'…Aquí estamos y estamos colaborando.'],it:[null,null,'…noi siamo qui, siamo collaborativi.']}
+};
+function quoteBoundary(text,end){
+ var pairs={'«':'»','“':'”','„':'“'},stack=[];
+ for(var i=0;i<end;i++){
+  var mark=text[i];
+  if(stack.at(-1)?.close===mark)stack.pop();
+  else if(pairs[mark])stack.push({close:pairs[mark],start:i});
+ }
+ return stack[0]?.start??end;
+}
+function quoteExcerpt(text){
+ var words=text.replace(/\s+/gu,' ').trim();
+ if(Array.from(words).length<=quoteDisplayLimit)return text;
+ // Keep the speaker's rebuttal when an intervention starts by stating the opposing view.
+ var contrasts=Array.from(words.matchAll(/(?:[.!?,;:]\s*|\s+)(?=(?:pero|sin embargo|but|however|mais|pourtant|aber|jedoch|ma|però|tuttavia|но|однако|зато)\s)/giu)).filter(function(mark){return quoteBoundary(words,mark.index)===mark.index;});
+ var contrast=contrasts.at(-1),start=contrast?contrast.index+contrast[0].length:0;
+ var excerpt=words.slice(start),prefix=start?'…':'';
+ if(Array.from(excerpt).length+prefix.length<=quoteDisplayLimit)return prefix+excerpt;
+ var head=Array.from(excerpt).slice(0,quoteDisplayLimit-prefix.length).join('');
+ var sentence=/^.{18,}?[.!?](?=\s)/u.exec(head);
+ if(sentence&&!/\b\p{Lu}\.$/u.test(sentence[0])&&quoteBoundary(head,sentence[0].length)===sentence[0].length&&Array.from(sentence[0]).length+prefix.length<quoteDisplayLimit)return prefix+sentence[0]+'…';
+ var clauses=Array.from(head.matchAll(/[,;:](?=\s)/gu)).filter(function(mark){return mark.index>=24;});
+ var comma=clauses.at(-1);
+ var cut=comma?comma.index:head.lastIndexOf(' ');
+ if(cut<0)cut=Array.from(head).slice(0,quoteDisplayLimit-prefix.length-1).join('').length;
+ var boundary=quoteBoundary(head,cut);
+ if(boundary>0)cut=boundary;
+ return prefix+head.slice(0,cut).trimEnd().replace(/[,;:–—…]+$/u,'')+'…';
+}
+function displayQuote(source,cardId,position){
+ var text=quote(source,cardId,position);
+ var card=cardId&&root.HemicycleCatalog?.cards.find(function(c){return c.id===cardId;});
+ if(!card?.quoteLanguages||!['IT','RU'].includes(card.country))return text;
+ var index=position===undefined?card.q.indexOf(source):position;
+ if(card.q[index]!==source)return text;
+ var code=card.quoteLanguages[index]==='en'?'en':locale;
+ var edit=quoteDisplayEdits[card.id]?.[code]?.[index];
+ if(edit&&Array.from(edit).length<=quoteDisplayLimit&&text.includes(edit.replace(/^…|…$/gu,'')))return edit;
+ return quoteExcerpt(text);
+}
+
 function maskLogLiterals(source,mask){
  var start=0,copied=0,depth=0,template='';
  for(var i=0;i<source.length;i++){
@@ -370,7 +423,7 @@ function packs(){
  });
 }
 function legalCopies(){document.querySelectorAll('.legal-document-body').forEach(function(body){var note=body.previousElementSibling;if(!note||!note.classList.contains('legal-language-note')){note=document.createElement('div');note.className='legal-language-note';note.setAttribute('data-no-translate','');var text=document.createElement('p'),button=document.createElement('button');button.type='button';button.className='btn sm';button.setAttribute('data-legal-original','');note.append(text,button);body.before(note);}note.hidden=locale==='es';var original=body.dataset.showOriginal==='true',message=locale==='de'?'Unverbindliche Übersetzung. Der spanische Originaltext bleibt verfügbar.':locale==='fr'?'Traduction informative. Le texte original espagnol reste disponible.':'Informative translation. The original Spanish text remains available.',label=locale==='de'?(original?'Übersetzung anzeigen':'Spanisches Original anzeigen'):locale==='fr'?(original?'Afficher la traduction':'Afficher l’original espagnol'):(original?'Show translation':'Show Spanish original');var labels=languages[locale].legalLabels;if(labels){message=labels[0];label=labels[original?2:1];}if(note.firstChild.textContent!==message)note.firstChild.textContent=message;if(note.lastChild.textContent!==label)note.lastChild.textContent=label;});}
-function apply(){queued=false;if(typeof document==='undefined')return;document.documentElement.lang=locale;var manifest=document.querySelector('link[rel=manifest]'),manifestURL='manifest'+(locale==='es'?'':'.'+locale)+'.json?v=34.0.0.1';if(manifest&&manifest.getAttribute('href')!==manifestURL)manifest.setAttribute('href',manifestURL);document.documentElement.dataset.locale=locale;legalCopies();document.querySelectorAll('[data-editorial-quote]').forEach(function(el){var text=quote(el.dataset.quoteSource,el.dataset.quoteCard);if(el.textContent!==text)el.textContent=text;});var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode())translateNode(node);document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(function(el){var saved=attrRecords.get(el)||{};['title','aria-label','placeholder','alt'].forEach(function(k){if(!el.hasAttribute(k))return;var value=el.getAttribute(k),old=saved[k],source=old&&old.output===value?old.source:value,output=k==='title'?translateLog(source,el):t(source);if(value!==output)el.setAttribute(k,output);saved[k]={source:source,output:output};});attrRecords.set(el,saved);});brand();packs();document.querySelectorAll('[data-game-locale]').forEach(function(el){el.value=locale;});document.title=t('Hemiciclo')+languages[locale].titleSuffix;}
+function apply(){queued=false;if(typeof document==='undefined')return;document.documentElement.lang=locale;var manifest=document.querySelector('link[rel=manifest]'),manifestURL='manifest'+(locale==='es'?'':'.'+locale)+'.json?v=34.0.0.1';if(manifest&&manifest.getAttribute('href')!==manifestURL)manifest.setAttribute('href',manifestURL);document.documentElement.dataset.locale=locale;legalCopies();document.querySelectorAll('[data-editorial-quote]').forEach(function(el){var position=el.dataset.quotePosition;var text=displayQuote(el.dataset.quoteSource,el.dataset.quoteCard,position===undefined?undefined:Number(position));if(el.textContent!==text)el.textContent=text;});var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode())translateNode(node);document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(function(el){var saved=attrRecords.get(el)||{};['title','aria-label','placeholder','alt'].forEach(function(k){if(!el.hasAttribute(k))return;var value=el.getAttribute(k),old=saved[k],source=old&&old.output===value?old.source:value,output=k==='title'||(k==='aria-label'&&el.hasAttribute('data-log-literal'))?translateLog(source,el):t(source);if(value!==output)el.setAttribute(k,output);saved[k]={source:source,output:output};});attrRecords.set(el,saved);});brand();packs();document.querySelectorAll('[data-game-locale]').forEach(function(el){el.value=locale;});document.title=t('Hemiciclo')+languages[locale].titleSuffix;}
 function queue(){if(!queued){queued=true;requestAnimationFrame(apply);}}
 function select(value){if(!Object.hasOwn(languages,value))throw Error('Idioma no válido.');locale=value;try{localStorage.setItem(KEY,value);}catch(ignore){}apply();document.dispatchEvent(new CustomEvent('hemicycle:locale',{detail:value}));}
 function register(entries){fragments=null;protectedText=null;reverse=null;cache.clear();entries.forEach(function(p){dictionary[p[0]]=Object.assign({},dictionary[p[0]],{es:p[0],en:p[1],fr:p[2]});});queue();}
@@ -388,7 +441,7 @@ function control(){
  }).join('');
  return '<fieldset class="locale-options"><legend>'+t('Idioma')+'</legend><label for="gameLocale">'+t('Idioma')+'</label><select id="gameLocale" data-game-locale data-no-translate aria-label="'+t('Idioma')+'">'+options+'</select></fieldset>';
 }
-root.HemicycleI18n={t:t,quote:quote,select:select,apply:apply,control:control,register:register,registerLocale:registerLocale,
+root.HemicycleI18n={t:t,quote:quote,displayQuote:displayQuote,select:select,apply:apply,control:control,register:register,registerLocale:registerLocale,
  registerLanguage:registerLanguage,languageOptions:languageOptions,get locale(){return locale;},get tag(){return languages[locale].tag;},dictionary:dictionary};
 function start(){new MutationObserver(function(mutations){if(mutations.some(function(m){return m.type==='childList'||m.type==='characterData'&&(!records.has(m.target)||records.get(m.target).output!==m.target.data);}))queue();}).observe(document.body,{childList:true,subtree:true,characterData:true});document.addEventListener('click',function(e){var button=e.target.closest('[data-legal-original]');if(!button)return;var body=button.parentElement.nextElementSibling;if(!body||!body.classList.contains('legal-document-body'))return;var show=body.dataset.showOriginal!=='true';body.dataset.showOriginal=String(show);if(show){body.setAttribute('data-no-translate','');var walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),node;while(node=walker.nextNode()){var record=records.get(node);if(record){node.data=record.source;records.set(node,{source:record.source,output:record.source});}}}else body.removeAttribute('data-no-translate');apply();});document.addEventListener('change',function(e){if(e.target.matches('[data-game-locale]'))select(e.target.value);});document.addEventListener('storage',function(e){if(e.key===KEY&&Object.hasOwn(languages,e.newValue)){locale=e.newValue;apply();}});apply();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

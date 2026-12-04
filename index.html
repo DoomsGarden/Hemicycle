@@ -82,7 +82,7 @@
 <script src="js/player-profile.js?v=32.0.0-fixes1"></script>
 <script src="js/cloud-save.js?v=31.0.2.13-debug1"></script>
 <script src="js/account-sync.js?v=32.0.0.2-cloud1"></script>
-<link rel="stylesheet" href="css/online.css?v=31.0.2.3-reading1"><script src="js/operation-status.js?v=31.0.2.6"></script><script src="js/online-combat-ui.js?v=34.0.0.0"></script><script src="js/online-ui.js?v=34.0.0.0"></script>
+<link rel="stylesheet" href="css/online.css?v=31.0.2.3-reading1"><script src="js/operation-status.js?v=31.0.2.6"></script><script src="js/online-combat-ui.js?v=34.0.0.1-frases1"></script><script src="js/online-ui.js?v=34.0.0.0"></script>
 <script src="js/cloud-ui.js?v=32.0.0.2-cloud1"></script>
 <script src="js/cosmetic-entitlements.js?v=32.0.0.2-gbde1"></script>
 <script src="js/event-presenter.js?v=32.0.0.2-fix1"></script>
@@ -90,9 +90,9 @@
 <script src="js/expansion-event.js?v=34.0.0.0"></script>
 <script src="js/localized-title.js?v=it-ru-2010-2026"></script>
 <script src="js/localization-data.js?v=34.0.0.0"></script>
-<script src="js/localization.js?v=34.0.0.1"></script>
+<script src="js/localization.js?v=34.0.0.1-frases1"></script>
 <script src="js/ui-preferences.js?v=32.0.0"></script>
-<script src="js/resource-loading.js?v=it-ru-34-warm1" data-worker-version="v34.0.0.1-menu-music1"></script>
+<script src="js/resource-loading.js?v=it-ru-34-warm1" data-worker-version="v34.0.0.1-frases1"></script>
 <link rel="stylesheet" href="css/menu-senate.css?v=31.0.2.11-uniform7">
 <script src="js/menu-senate.js?v=32.0.0.2-de1"></script>
 <link rel="stylesheet" href="css/menu-navigation.css?v=31.0.2.5-sprites1">
@@ -114,8 +114,8 @@
 <link rel="stylesheet" href="css/strategy.css?v=31.0.2.10">
 <script src="js/status-art.js?v=32.0.0.2-auras-a1"></script>
 <script src="js/battle-status.js?v=32.0.0.2-auras-a1"></script>
-<script src="js/battle-actions-ui.js?v=32.0.0.2-auras-a1"></script>
-<script src="js/battle-visuals.js?v=it-ru-2010-2026"></script>
+<script src="js/battle-actions-ui.js?v=34.0.0.1-frases1"></script>
+<script src="js/battle-visuals.js?v=34.0.0.1-frases1"></script>
 <script src="js/tactical-practice.js?v=31.0.2.10"></script>
 <script src="js/battle-tutorial.js?v=32.0.0.2"></script>
 <script src="js/pack-presentation.js?v=31.0.1.1"></script>
@@ -551,8 +551,8 @@ function gem(rKey, col){
  return '<span class="gem-wrap"><svg viewBox="0 0 20 20" width="14" height="14"><polygon points="'+pts.join(' ')+'" fill="'+col+'" stroke="rgba(255,255,255,0.7)" stroke-width=".9"/></svg></span>';
 }
 
-function localizedQuote(text,cardId){return window.HemicycleI18n?HemicycleI18n.quote(text,cardId):text;}
-function quoteTextHTML(text,cardId){return '<span data-editorial-quote data-quote-source="'+esc(text)+'" data-quote-card="'+esc(cardId||'')+'" data-no-translate>'+esc(localizedQuote(text,cardId))+'</span>';}
+function localizedQuote(text,cardId,position){return window.HemicycleI18n?HemicycleI18n.displayQuote(text,cardId,position):text;}
+function quoteTextHTML(text,cardId,position){var slot=position===undefined?'':' data-quote-position="'+position+'"';return '<span data-editorial-quote data-quote-source="'+esc(text)+'" data-quote-card="'+esc(cardId||'')+'"'+slot+' data-no-translate>'+esc(localizedQuote(text,cardId,position))+'</span>';}
 function initials(nm){
  var p=nm.split(' ').filter(function(w){return w.length>2;});
  if(!p.length)p=nm.split(' ');
@@ -1526,7 +1526,7 @@ SCREENS.detalle=function(){
  +basicAbilityHTML(c)
  +HemicycleStrategyUI.context(globalThis.HemicycleOratorContext?.[c.id],c.id)
  +'<div class="card-quotes"><h3 style="margin:0 0 3px">Intervenciones célebres</h3>'
- +c.q.slice(0,3).map(function(q){return '<div class="quote">'+quoteTextHTML(q,c.id)+'</div>';}).join('')+'</div>'
+ +c.q.slice(0,3).map(function(q,position){return '<div class="quote">'+quoteTextHTML(q,c.id,position)+'</div>';}).join('')+'</div>'
  +cardAppearances(c,d)
  +'</div>'
  +'</div>'
@@ -2371,7 +2371,7 @@ function syncBattleActions(){
  if(typeof HemicycleBattleActions==='undefined')return;
  var card=G&&G.field.p.filter(function(c){return c.uid===G.sel;})[0];
  var visible=SCREEN==='battle'&&G&&!G.over&&G.side==='p'&&G.n>0&&!G.move&&card&&card.ready&&!MODAL_CB&&!document.getElementById('modalRoot').firstChild;
- HemicycleBattleActions.render(visible?{uid:card.uid,name:card.n,confused:G.actionEffectsVersion>=2&&!!HemicycleActionStatus.value(card,'confused'),confusionAllies:G.field.p.length>1,quotes:card.q.map(function(text){return localizedQuote(text,card.k);}),normal:battleNormalZasca('p',card),strong:Math.ceil(battleZasca('p',card)*1.5),strongWait:strongWait('p',card),strongCharge:strongCharge('p',card),strongAllowed:canStrongAttack('p',card),strongHealth:card.h,supportCost:basicSupportCost('p',card),supportAffordable:G.tdp.p>=basicSupportCost('p',card),normalBlocked:!playerHasAttackTarget(card,'normal'),heal:healingAmount(card),healWait:healWait('p',card),guard:!!card.guard,support:!!G.support,attackBlocked:!playerHasAttackTarget(),attackReason:'Ya has retirado los 3 votos de este turno. Puedes defender, curar o pasar.',ability:HemicycleBasicAbilityPreview.describe(G,'p',card),statuses:HemicycleBattleStatus.card(G,'p',card).filter(function(s){return !(G.actionEffectsVersion>=2&&s.icon==='action-confused');}).map(function(s){return s.icon.indexOf('basic-')===0?s.short+' activo; toca su icono en el cromo para consultar la duración.':s.text;})}:null);
+ HemicycleBattleActions.render(visible?{uid:card.uid,name:card.n,confused:G.actionEffectsVersion>=2&&!!HemicycleActionStatus.value(card,'confused'),confusionAllies:G.field.p.length>1,quotes:card.q.map(function(text,position){return localizedQuote(text,card.k,position);}),normal:battleNormalZasca('p',card),strong:Math.ceil(battleZasca('p',card)*1.5),strongWait:strongWait('p',card),strongCharge:strongCharge('p',card),strongAllowed:canStrongAttack('p',card),strongHealth:card.h,supportCost:basicSupportCost('p',card),supportAffordable:G.tdp.p>=basicSupportCost('p',card),normalBlocked:!playerHasAttackTarget(card,'normal'),heal:healingAmount(card),healWait:healWait('p',card),guard:!!card.guard,support:!!G.support,attackBlocked:!playerHasAttackTarget(),attackReason:'Ya has retirado los 3 votos de este turno. Puedes defender, curar o pasar.',ability:HemicycleBasicAbilityPreview.describe(G,'p',card),statuses:HemicycleBattleStatus.card(G,'p',card).filter(function(s){return !(G.actionEffectsVersion>=2&&s.icon==='action-confused');}).map(function(s){return s.icon.indexOf('basic-')===0?s.short+' activo; toca su icono en el cromo para consultar la duración.':s.text;})}:null);
 }
 function choosePlayerAction(kind){
  if(kind==='cancel'||kind==='back'){if(!G)return false;G.support=false;if(kind==='cancel'){G.sel=null;G.move=null;}paint();return true;}

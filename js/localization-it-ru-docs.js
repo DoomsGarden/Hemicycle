@@ -4,6 +4,9 @@ window.HemicycleDocumentData={"it":{"entries":{"Hemiciclo es un juego independie
 'use strict';
 
 var data=window.HemicycleDocumentData;
+var excerptsNote='En la ficha y en combate se pueden mostrar fragmentos más breves. Aquí se conserva el texto registrado.';
+data.it.entries[excerptsNote]='Nella scheda e in partita possono apparire estratti più brevi. Qui è conservato il testo registrato.';
+data.ru.entries[excerptsNote]='На карточке и в бою могут показываться более короткие отрывки. Здесь сохранён текст из реестра.';
 var key='hemicycle_locale_v1',locale='es';
 var names={es:'Español',it:'Italiano',ru:'Русский'};
 var legal=document.querySelector('[data-legal-page]');
