@@ -21,13 +21,16 @@
  var menuEvents=Array.isArray(calendar)?calendar.filter(function(event){
   return event&&Object.hasOwn(seasonalTracks,event.id)&&Number.isSafeInteger(event.start)&&Number.isSafeInteger(event.end)&&event.start<event.end&&Number.isFinite(event.priority);
  }).sort(function(a,b){return b.priority-a.priority||(a.id<b.id?-1:a.id>b.id?1:0);}):[];
- var menuTrack=null,menuTimer=null,introPreparation=null,resultAudio=null,resultEndsAt=0;
+ var menuTrack=null,fullMenu=null,menuTimer=null,introPreparation=null,resultAudio=null,resultEndsAt=0;
  function clamp(n,fallback){return typeof n==='number'&&isFinite(n)?Math.max(0,Math.min(1,n)):fallback;}
  try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){prefs.muted=saved.muted===true;['master','music','effects','ambience'].forEach(function(k){prefs[k]=clamp(saved[k],defaults[k]);});['musicEnabled','effectsEnabled'].forEach(function(k){prefs[k]=saved[k]!==false;});if(Object.hasOwn(menuChoices,saved.menuTrack))prefs.menuTrack=saved.menuTrack;}}catch(ignore){}
  function available(){return unlocked&&ctx&&ctx.state==='running'&&!document.hidden&&!prefs.muted;}
+ function loadBuffer(url){
+  return fetch(url).then(function(r){if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer();}).then(function(bytes){return ctx.decodeAudioData(bytes);}).catch(function(){return null;});
+ }
  function buffer(name,base){
   var url=(base||urlBase)+name+'.mp3';
-  if(!buffers[url])buffers[url]=fetch(url).then(function(r){if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer();}).then(function(bytes){return ctx.decodeAudioData(bytes);}).catch(function(){return null;});
+  if(!buffers[url])buffers[url]=loadBuffer(url);
   return buffers[url];
  }
  function combatPair(base){
@@ -53,7 +56,10 @@
  }
  function menuBuffer(track){
   if(!edition)return buffer('menu');
-  return buffer(track,edition).then(function(data){return data||buffer('menu-camara',edition);}).then(function(data){return data||buffer('menu');});
+  // Keep only the selected long track decoded when cycling through the options.
+  if(!fullMenu||fullMenu.track!==track)fullMenu={track:track,buffer:loadBuffer(fullEdition+track+'.mp3')};
+  return fullMenu.buffer.then(function(data){return data||buffer(track,edition);})
+   .then(function(data){return data||buffer('menu-camara',edition);}).then(function(data){return data||buffer('menu');});
  }
  function startMenu(track,crossfade){
   var ticket=++epoch;
@@ -352,6 +358,6 @@
  root.addEventListener('popstate',function(){closeOptions(false);});
  root.addEventListener('pagehide',function(){stopAll();if(ctx)ctx.suspend().catch(function(){});});
  root.addEventListener('pageshow',function(){if(unlocked&&!document.hidden)unlock();});
- root.addEventListener('online',function(){buffers={};});
+ root.addEventListener('online',function(){buffers={};fullMenu=null;});
  root.HemicycleAudio={unlock:unlock,prepareIntro:prepareIntro,cancelIntro:cancelIntro,sync:sync,effect:effect,dialogue:dialogue,battleEvent:battleEvent,clock:clock,panel:panel,open:openOptions,close:closeOptions,set:set,preferences:function(){return Object.assign({},prefs);},status:function(){return {context:ctx?ctx.state:'locked',scene:scene,intense:!!intensity,musicSources:music.length,effectSources:voices.length,musicStarts:metrics.musicStarts,results:metrics.results,effects:Object.assign({},metrics.effects)};}};
 })(window);

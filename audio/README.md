@@ -12,6 +12,8 @@ El sonido admite volumen maestro, niveles independientes de música y efectos, i
 
 En **Opciones → Sonido → Música del menú** se puede elegir el tema de cámara o uno de los cuatro temas festivos. **Automática** usa el calendario editorial si hay un tema vigente. La elección se guarda en el dispositivo y respeta los controles de volumen y silencio.
 
-La carpeta `flow-review2` contiene los cortes de 18 a 25 segundos del tema de cámara y los cuatro arreglos festivos de Google Flow Music. En `flow-review2/full`, «La votación decisiva II» usa dos capas sincronizadas a partir de la toma completa. La cadencia enlaza con la entrada en un bucle de 2 minutos y 29,08 segundos. El acompañamiento suena durante la partida y el coro entra progresivamente durante 1,5 segundos cuando se superan los 50 votos. Los siete efectos adicionales proceden de la síntesis original de Veritas.
+En `flow-review2/full` están las tomas completas del tema de cámara y los cuatro arreglos festivos «Lumbre de Navidad», «Vals de las doce», «Primer farol» y «Coplas de la tribuna». Cada bucle conserva la composición, con un fundido breve entre la cadencia y el principio. Los cortes originales sirven de respaldo si la toma completa no está disponible.
+
+En esa misma carpeta, «La votación decisiva II» usa dos capas sincronizadas a partir de la toma completa. La cadencia enlaza con la entrada en un bucle de 2 minutos y 29,08 segundos. El acompañamiento suena durante la partida y el coro entra progresivamente durante 1,5 segundos cuando se superan los 50 votos. Los siete efectos adicionales proceden de la síntesis original de Veritas.
 
 La presentación sincroniza la aparición del logo y de Iniciar con el primer compás cuando el navegador permite el audio automático y la pista está lista. Si el navegador exige un gesto o la descarga tarda, Iniciar queda disponible y la música se puede activar desde el botón de entrada.

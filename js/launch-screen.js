@@ -35,9 +35,14 @@ function present(){
  if(reduced)ready();else setTimeout(ready,550);
 }
 var audio=window.HemicycleAudio;
-var presentationDeadline=setTimeout(function(){
+function presentWithoutAudio(){
  if(audio)audio.cancelIntro();
  present();
+}
+var presentationDeadline=setTimeout(function(){
+ if(audio&&audio.status().context==='running'){
+  presentationDeadline=setTimeout(presentWithoutAudio,750);
+ }else presentWithoutAudio();
 },750);
 if(audio)audio.prepareIntro().then(function(playing){
  if(playing&&!ended&&!musicTouched){musicRequested=true;musicLabel();}
