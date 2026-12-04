@@ -7,3 +7,9 @@ Selección de efectos aprobados: A para interfaz, error suave, cartas, moneda, d
 Los timbres de las composiciones orquestales proceden del banco TimGM6mb, interpretado con FluidSynth. TimGM6mb: copyright 2004 Tim Brechbill; 2010 David Bolton, distribuido por Debian bajo GPL-2. Fuente: https://github.com/musescore/musescore-old/commit/90c33ef9d87b3f5ff92efd3b07d89eb455fb1fef . No se redistribuye el banco SF2 ni FluidSynth en esta carpeta. Las melodías y arreglos son originales; los timbres sampleados no se presentan como grabaciones propias.
 
 El sonido se inicia tras una interacción, admite volumen maestro, niveles independientes de música y efectos, interruptores de ambos canales y silencio total, se suspende en segundo plano y no requiere servicios externos. Los controles están en el menú principal → Opciones: volumen maestro, efectos y música, con interruptores independientes para los dos últimos. El ambiente, si estaba configurado, sigue el canal de efectos. Los archivos se guardan para uso sin conexión. Los recursos de desarrollo no forman parte del juego publicado.
+
+## Revisión privada de la música
+
+En **Opciones → Sonido → Música del menú** se puede elegir el tema de cámara o uno de los cuatro temas festivos. **Automática** usa el calendario editorial si hay un tema vigente. La elección se guarda en el dispositivo y respeta los controles de volumen y silencio.
+
+La carpeta `flow-review2` contiene el tema de cámara de la primera entrega y los cuatro arreglos nuevos de Google Flow Music. «La votación decisiva II» se reproduce con dos capas sincronizadas de 27,68 segundos. El acompañamiento suena durante la partida y el coro entra al superar 50 votos, con un fundido de 1,5 segundos. Los siete efectos adicionales proceden de la síntesis original de Veritas.

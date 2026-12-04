@@ -1,9 +1,9 @@
 (function(root,slides){if(typeof module==='object'&&module.exports)module.exports=slides;else root.HemicyclePromoSlides=slides;})(typeof globalThis!=='undefined'?globalThis:this,[
- {id:'01-inicio',section:'COLECCIÓN · ESTRATEGIA',title:['Tu gabinete.','Tu estrategia.'],subtitle:'Una colección de voces. Un debate por ganar.',alt:'Inicio de Hemiciclo con el hemiciclo animado y los cromos flotantes'},
- {id:'02-combate',section:'COMBATES POR TURNOS',title:['100 votos.','Una victoria.'],subtitle:'Elige tu tapete y decide cada intervención.',alt:'Combate actual con tapetes independientes, sombras, estados, votos y acciones'},
- {id:'03-coleccion',section:'UN ÁLBUM CON PERSONALIDAD',title:['2.636 oradores.','Tu colección.'],subtitle:'Descubre sus cartas, sus rasgos y sus frases.',alt:'Colección de oradores con retratos, rarezas y estadísticas'},
- {id:'04-gabinete',section:'PREPARA TU PRÓXIMO DEBATE',title:['Ocho oradores.','Cuatro acciones.'],subtitle:'Elige un líder y combina tus cartas.',alt:'Preparación de un gabinete de ocho oradores y cuatro acciones'},
- {id:'05-sobres',section:'AMPLÍA TUS POSIBILIDADES',title:['Sobres por país.','Nuevas voces.'],subtitle:'Elige un país y consulta las probabilidades.',alt:'Tienda con el selector de banderas y sobres filtrados por país'},
- {id:'06-liga',section:'LA LIGA DE LOS 30',title:['Cada jornada','cuenta.'],subtitle:'Compite, asciende y gana tu sitio.',alt:'Clasificación y jornada de la Liga de los 30'},
- {id:'07-mercado',section:'DA VALOR A TUS REPETIDOS',title:['Da salida','a tus repetidos.'],subtitle:'Consulta tu inventario en el Mercado.',alt:'Mercado del juego con la venta a la máquina y los cromos disponibles'}
+ {id:'01-inicio',title:['Entra en','el hemiciclo'],accent:'#f2cf80',glow:'#244a86',alt:'Menú de inicio de Hemiciclo, con una cámara animada y tres cromos flotantes'},
+ {id:'02-combate',title:['Gana el debate','con 100 votos'],accent:'#fac87a',glow:'#6f354e',alt:'Debate por turnos con dos bancadas, contador de votos y cartas de orador y acción'},
+ {id:'03-coleccion',title:['Colecciona','2.636 oradores'],accent:'#d9c3ff',glow:'#504080',alt:'Álbum de oradores con retratos, rarezas y estadísticas de sus cromos'},
+ {id:'04-gabinete',title:['8 oradores','y 4 acciones'],accent:'#b1dfff',glow:'#215278',alt:'Selección de gabinete con ocho oradores, un líder y cuatro cartas de acción'},
+ {id:'05-sobres',title:['Abre sobres','por país'],accent:'#ffe4a0',glow:'#805327',alt:'Tienda con banderas seleccionables y cuatro tipos de sobres nacionales'},
+ {id:'06-liga',title:['Asciende en la','Liga de los 30'],accent:'#dbe9a1',glow:'#3e614e',alt:'Tabla de clasificación y controles para la siguiente jornada de la Liga de los 30'},
+ {id:'07-mercado',title:['Vende tus','cromos repetidos'],accent:'#f9c9ae',glow:'#764a3d',alt:'Inventario de cromos repetidos en la venta a la máquina del Mercado'}
 ]);

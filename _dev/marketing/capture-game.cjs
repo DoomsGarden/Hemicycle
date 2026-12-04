@@ -1,10 +1,11 @@
 'use strict';
 // Isolated local demo account. Never signs in, writes production, or edits game code.
 const fs=require('node:fs'),a=require('node:assert/strict'),{chromium}=require('playwright'),legal=require('../../js/legal-documents.js'),catalog=require('../../js/orator-catalog.js'),actions=require('../../js/action-cards.js').cards;
-const base='http://127.0.0.1:8055/Hemicycle/';
-const injection=`window.PromoScenes={render:async function(scene){
+const base=new URL(process.env.HEMICYCLE_MARKETING_BASE||'http://127.0.0.1:8055/Hemicycle/');
+const injection=`window.PromoScenes={ready:()=>ACCOUNT_ENTRY_READY,render:async function(scene){
+ HemicycleExpansionEvent.all.forEach(event=>lsSet(eventNoticeKey(event),HemicycleEventPresenter.dismissal(event,Date.now())));
  clearAI();clearBattleClock();closeModal();G=null;
- if(scene==='inicio'){MENU_FEATURED=['mario-draghi','barack-obama','sergey-lavrov'];go('menu');}
+ if(scene==='inicio'){go('menu');MENU_FEATURED=['mario-draghi','barack-obama','sergey-lavrov'];paint();}
  if(scene==='coleccion'){COL_MODE='oradores';CABINET_EDIT=null;COL_FILTER_OPEN=false;FIL={q:'',r:'',d:'',country:''};go('coleccion');}
  if(scene==='gabinete'){loadSelectedCabinet();go('builder',{mode:'normal'});}
  if(scene==='sobres'){STORE_COUNTRY='IT';go('tienda');}
@@ -21,13 +22,14 @@ const injection=`window.PromoScenes={render:async function(scene){
  }
  return scene;
 }};function boot(){`;
-const gameVersion=fs.readFileSync('index.html','utf8').match(/var VERSION='([^']+)'/)[1],captureDate=new Date().toISOString().slice(0,10);
+const gameVersion=fs.readFileSync('index.html','utf8').match(/var VERSION='([^']+)'/)[1];
+const captureDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
 const names=['inicio','combate','coleccion','gabinete','sobres','liga','mercado'];
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{
  const c=await b.newContext({viewport:{width:393,height:851},deviceScaleFactor:2,reducedMotion:'reduce',serviceWorkers:'block'});
  await c.addInitScript(({legal,cards,actions,demoXP,demoAppearance})=>{
   const ids=['alberto-nunez-feijoo','yolanda-diaz','angela-merkel','gabriel-rufian','barack-obama','keir-starmer','christian-lindner','mark-spencer'];
-  const first=new Set(ids);
+  const first=new Set([...ids,'mario-draghi','sergey-lavrov']);
   const countries=['IT','RU','GB','DE','FR','ES'];
   for(const country of countries){
    for(const rarity of ['comun','raro','especial','legendario']){
@@ -44,8 +46,15 @@ const names=['inicio','combate','coleccion','gabinete','sobres','liga','mercado'
  },{legal,cards:catalog.cards,actions,demoXP:require('../../js/progression-xp.js').thresholds[27]+18,
    demoAppearance:require('../../js/cosmetic-entitlements.js').fresh(Date.now(),'2026-11-22T12:00:00Z')});
  await c.route('https://**/*',r=>r.abort());await c.route('**/api/market/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({enabled:false})}));
- await c.route('**/Hemicycle/',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('function boot(){',injection)}));
- const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base);await require('../checks/launch-helper.cjs')(p);await p.waitForFunction(()=>window.HemicycleEntered);
+ await c.route(url=>url.origin===base.origin&&url.pathname===base.pathname,r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('function boot(){',injection)}));
+ const p=await c.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(base.href);
+ await p.locator('#launchScreen .launch-start').click();
+ await p.waitForFunction(()=>window.HemicycleEntered&&(window.PromoScenes?.ready()||document.querySelector('[data-profile=guest]')));
+ const guest=p.locator('[data-profile=guest]');
+ if(await guest.count())await guest.click();
+ await p.waitForFunction(()=>window.PromoScenes?.ready()&&!document.querySelector('.account-entry'));
  const manifest=[];
  for(const [index,name]of names.entries()){
   await p.evaluate(name=>PromoScenes.render(name),name);await p.waitForTimeout(180);
@@ -58,7 +67,7 @@ const names=['inicio','combate','coleccion','gabinete','sobres','liga','mercado'
    await selector.scrollIntoViewIfNeeded();
   }
   if(name==='mercado')a.equal(await p.locator('#marketTutorialRoot .tutorial-coach:visible').count(),0);
-  a.equal(await p.locator('.legal-panel,.account-entry,#launchScreen').count(),0,name);a.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name);
+  a.equal(await p.locator('.legal-panel,.account-entry,#launchScreen,#modalRoot .modal').count(),0,name);a.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name);
   const file='docs/media/screenshots/'+String(index+1).padStart(2,'0')+'-'+name+'.png';await p.screenshot({path:file,animations:'disabled'});manifest.push({name,path:file,width:786,height:1702,source:'Interfaz real, estado de demostración local aislado',view:await p.locator('#screen').getAttribute('data-view')});
  }
  await p.setViewportSize({width:844,height:390});await p.evaluate(()=>PromoScenes.render('combate'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(180);await p.screenshot({path:'docs/media/screenshots/02-combate-wide.png',animations:'disabled'});await p.setViewportSize({width:393,height:851});

@@ -4,53 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0e18">
-<meta name="description" content="Juega a Hemiciclo: Cara a Cara. Colecciona 2.636 oradores y forma un gabinete de ocho oradores y cuatro acciones.">
+<meta name="description" content="Hemiciclo es un juego de colección y estrategia por turnos. Reúne 2.636 oradores y alcanza 100 votos para ganar el debate.">
 <link rel="canonical" href="https://hemicycle.online/Readme.html">
 <link rel="icon" href="icon-192.png">
 <title>Hemiciclo: Cara a Cara · Presentación y ayuda</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#070b16;color:#ede9de;font:1rem/1.6 system-ui,sans-serif}
-main{max-width:990px;margin:auto;padding:clamp(16px,4vw,42px)}
-h1,h2{color:#f1d694;line-height:1.2}
-a{color:#f1d694;overflow-wrap:anywhere}
-a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.hero{display:block;width:100%;height:auto;border-radius:12px}
+main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2{color:#f1d694;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.8rem);margin:.35em 0}
+h2{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 .45em}
+p{max-width:68ch}
+a{color:#f1d694;overflow-wrap:anywhere;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid #f1d694;outline-offset:4px}
+.hero{display:block;width:100%;height:auto;margin-top:clamp(20px,4vw,36px);border:1px solid #403d37;border-radius:12px}
 .version,figcaption{color:#c4cfdf}
-.links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.play{display:inline-block;background:#e4c581;color:#101624;border-radius:8px;padding:10px 20px;font-weight:700;text-decoration:none}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,16px);margin:16px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.play{display:inline-flex;align-items:center;min-height:44px;background:#e4c581;color:#101624;border-radius:8px;padding:10px 20px;font-weight:700;text-decoration:none}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,18px);margin:20px 0}
 .gallery figure{margin:0;min-width:0}
+.gallery a{display:block;border-radius:8px}
 .gallery img{display:block;width:100%;height:auto;border-radius:8px}
-figcaption{font-size:.88rem;margin-top:4px}
-section,footer{margin-top:28px}
+figcaption{margin-top:6px}
+section,footer{margin-top:clamp(24px,6vw,48px)}
+footer{padding-top:18px;border-top:1px solid #403d37}
+@media(max-width:620px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body><main>
+<header>
+<p class="version">Prelanzamiento web · v34.0.0.0</p>
 <h1>Hemiciclo: Cara a Cara</h1>
-<p class="version">Prelanzamiento · v34.0.0.0</p>
-<img class="hero" src="docs/media/readme-banner.jpg?v=34.0.0.0-promos1" alt="Inicio, colección y combate por turnos de Hemiciclo." width="1680" height="640">
-<p>Colecciona 2.636 oradores y 92 acciones. Forma un gabinete de ocho oradores y cuatro acciones distintas, elige al líder y alcanza 100 votos en un debate por turnos.</p>
-<p class="links"><a class="play" href="./">Jugar a Hemiciclo</a><a href="downloads/">Descargar para Android</a><a href="https://github.com/DoomsGarden/Hemicycle#readme">Guía del juego</a></p>
+<p>Colecciona 2.636 oradores y 92 acciones. Prepara un gabinete de ocho oradores y cuatro acciones distintas, elige al líder y alcanza 100 votos para ganar el debate.</p>
+<nav class="links" aria-label="Accesos a Hemiciclo">
+<a class="play" href="./">Jugar a Hemiciclo</a><a href="downloads/">Descargar para Android</a><a href="#galeria">Ver capturas</a><a href="https://github.com/DoomsGarden/Hemicycle#readme">Guía del juego</a>
+</nav>
+<img class="hero" src="docs/media/readme-banner.jpg?v=34.0.0.0-promos2" alt="Inicio, colección y combate por turnos de Hemiciclo." width="1680" height="640">
+</header>
 <section>
-<h2>Pantallas del juego</h2>
+<h2>Ampliación de Italia y Rusia</h2>
+<p>Hay 869 oradores nuevos en los sobres generales y en los de su país. Puedes elegir español, inglés, francés, alemán, italiano o ruso antes de entrar.</p>
+<p><a href="https://github.com/DoomsGarden/Hemicycle/blob/main/_dev/releases/v34.0.0.0.md">Consultar las notas de v34.0.0.0</a></p>
+</section>
+<section id="galeria">
+<h2>Capturas del juego</h2>
 <div class="gallery">
-<figure><a href="press/google-play/es-ES/01-inicio.png?v=34.0.0.0-promos1"><img src="docs/media/promos/01-inicio.jpg?v=34.0.0.0-promos1" width="480" height="853" loading="lazy" alt="Menú de inicio con oradores del catálogo y modos de juego."></a><figcaption>Inicio</figcaption></figure>
-<figure><a href="press/google-play/es-ES/02-combate.png?v=34.0.0.0-promos1"><img src="docs/media/promos/02-combate.jpg?v=34.0.0.0-promos1" width="480" height="853" loading="lazy" alt="Bancadas de un debate, con la mano del jugador y los votos de cada lado."></a><figcaption>Combate</figcaption></figure>
-<figure><a href="press/google-play/es-ES/03-coleccion.png?v=34.0.0.0-promos1"><img src="docs/media/promos/03-coleccion.jpg?v=34.0.0.0-promos1" width="480" height="853" loading="lazy" alt="Galería de cromos con retratos, rareza y estadísticas."></a><figcaption>Colección</figcaption></figure>
+<figure><a href="press/google-play/es-ES/01-inicio.png?v=34.0.0.0-promos2"><img src="docs/media/promos/01-inicio.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Entra en el hemiciclo. Menú de inicio con oradores y modos de juego."></a><figcaption>Inicio</figcaption></figure>
+<figure><a href="press/google-play/es-ES/02-combate.png?v=34.0.0.0-promos2"><img src="docs/media/promos/02-combate.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Gana el debate con 100 votos. Bancadas, cartas y marcador de un combate."></a><figcaption>Combate</figcaption></figure>
+<figure><a href="press/google-play/es-ES/03-coleccion.png?v=34.0.0.0-promos2"><img src="docs/media/promos/03-coleccion.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Colecciona 2.636 oradores. Galería de cromos con rarezas y estadísticas."></a><figcaption>Colección</figcaption></figure>
+<figure><a href="press/google-play/es-ES/04-gabinete.png?v=34.0.0.0-promos2"><img src="docs/media/promos/04-gabinete.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="8 oradores y 4 acciones. Preparación del gabinete."></a><figcaption>Gabinete</figcaption></figure>
+<figure><a href="press/google-play/es-ES/05-sobres.png?v=34.0.0.0-promos2"><img src="docs/media/promos/05-sobres.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Abre sobres por país. Tienda de sobres nacionales."></a><figcaption>Sobres</figcaption></figure>
+<figure><a href="press/google-play/es-ES/06-liga.png?v=34.0.0.0-promos2"><img src="docs/media/promos/06-liga.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Asciende en la Liga de los 30. Clasificación de la temporada."></a><figcaption>Liga</figcaption></figure>
+<figure><a href="press/google-play/es-ES/07-mercado.png?v=34.0.0.0-promos2"><img src="docs/media/promos/07-mercado.jpg?v=34.0.0.0-promos2" width="480" height="853" loading="lazy" alt="Vende tus cromos repetidos. Inventario disponible en el Mercado."></a><figcaption>Mercado</figcaption></figure>
 </div>
-<p><a href="press/hemiciclo-capturas-es.zip?v=34.0.0.0-promos1">Descargar las siete capturas promocionales en español</a></p>
+<p>Capturas reales del juego con un perfil de demostración. <a href="press/hemiciclo-capturas-es.zip?v=34.0.0.0-promos2">Descargar los siete originales en ZIP</a></p>
 </section>
 <section>
 <h2>Instalación y guardado</h2>
-<p>Juega desde el navegador o usa su opción de instalar o añadir a la pantalla de inicio. La versión web admite orientación vertical y horizontal. Puedes elegir español, inglés, francés o alemán antes de entrar.</p>
-<p>El progreso de invitado se guarda en este navegador. Una cuenta habilitada sincroniza el progreso y los resultados en Nube. En Opciones puedes preparar los recursos para jugar sin conexión.</p>
+<p>Juega desde el navegador en vertical u horizontal. Si tu navegador ofrece <strong>Instalar</strong> o <strong>Añadir a la pantalla de inicio</strong>, puedes usar esa opción para acceder al juego desde tu dispositivo.</p>
+<p>Como invitado, el progreso se conserva en tu navegador y dispositivo. Si juegas con una cuenta habilitada, consulta la sincronización en <strong>Nube</strong>. Desde <strong>Opciones</strong> puedes preparar los recursos para jugar sin conexión.</p>
 </section>
 <section>
 <h2>Consulta las fuentes de cada cromo</h2>
 <p>Abre <strong>Contexto y trayectoria</strong> en la ficha de un orador para ver su referencia documental y las fuentes de ataque normal, ataque fuerte y defensa o curación.</p>
 <p><a href="fuentes/">Archivo de los oradores</a></p>
 </section>
-<footer class="links"><a href="legal/">Información legal y contacto</a><a href="https://github.com/DoomsGarden/Hemicycle/blob/main/_dev/releases/v34.0.0.0.md">Notas de v34.0.0.0</a></footer>
+<footer class="links"><a href="legal/">Información legal y contacto</a><a href="mailto:soporte@hemicycle.online">Soporte</a></footer>
 </main></body>
 </html>

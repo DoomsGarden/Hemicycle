@@ -1,26 +1,32 @@
 {
   "gameVersion": "v34.0.0.0",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "language": "es-ES",
-  "background": "Fondo derivado del hemiciclo mediante generación de imagen. La interfaz se incorpora desde las capturas originales, sin redibujarla.",
   "manifest": [
     {
       "file": "press/google-play/es-ES/01-inicio.png",
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "Tu gabinete. Tu estrategia.",
+      "title": "Entra en el hemiciclo",
       "capture": "docs/media/screenshots/01-inicio.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -29,18 +35,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "100 votos. Una victoria.",
+      "title": "Gana el debate con 100 votos",
       "capture": "docs/media/screenshots/02-combate.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -49,18 +62,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "2.636 oradores. Tu colección.",
+      "title": "Colecciona 2.636 oradores",
       "capture": "docs/media/screenshots/03-coleccion.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -69,18 +89,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "Ocho oradores. Cuatro acciones.",
+      "title": "8 oradores y 4 acciones",
       "capture": "docs/media/screenshots/04-gabinete.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -89,18 +116,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "Sobres por país. Nuevas voces.",
+      "title": "Abre sobres por país",
       "capture": "docs/media/screenshots/05-sobres.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -109,18 +143,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "Cada jornada cuenta.",
+      "title": "Asciende en la Liga de los 30",
       "capture": "docs/media/screenshots/06-liga.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     },
@@ -129,18 +170,25 @@
       "width": 1080,
       "height": 1920,
       "type": "PNG RGB sin transparencia",
-      "title": "Da salida a tus repetidos.",
+      "title": "Vende tus cromos repetidos",
       "capture": "docs/media/screenshots/07-mercado.png",
       "geometry": {
         "imageWidth": 786,
         "imageHeight": 1702,
+        "displayAspect": 0.4618320610687023,
+        "brandBottom": 74.5625,
+        "titleTop": 96,
+        "titleBottom": 266.5,
+        "titleLines": [
+          1,
+          1
+        ],
         "frame": {
-          "left": 208,
-          "right": 872,
-          "top": 414,
-          "bottom": 1847.15625
+          "left": 175,
+          "right": 905,
+          "top": 299,
+          "bottom": 1875.0625
         },
-        "copyBottom": 389.796875,
         "overflow": false
       }
     }

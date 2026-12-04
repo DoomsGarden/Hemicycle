@@ -1,70 +1,67 @@
 <p align="center">
-  <img src="docs/media/readme-banner.jpg?v=34.0.0.0-promos1" alt="Hemiciclo: Tu gabinete. Tu estrategia. Capturas reales del juego de colección y combates por turnos." width="100%">
+  <img src="docs/media/readme-banner.jpg?v=34.0.0.0-promos2" alt="Hemiciclo: Cara a Cara. Inicio, colección y una partida del juego." width="100%">
 </p>
 
 <p align="center">
-  <strong>2.636 oradores · 92 acciones · Un debate por ganar</strong><br>
-  Juego de colección y estrategia por turnos, ambientado en la política.
+  <strong>2.636 oradores · 92 acciones · Debates por turnos</strong><br>
+  Colecciona cromos, forma tu gabinete y alcanza 100 votos.
 </p>
 
 <p align="center">
-  <a href="https://hemicycle.online/"><strong>▶ JUGAR A HEMICICLO</strong></a>
+  <a href="https://hemicycle.online/"><strong>Jugar a Hemiciclo</strong></a>
   &nbsp; · &nbsp; <a href="#primeros-pasos">Primeros pasos</a>
-  &nbsp; · &nbsp; <a href="#reglas-esenciales">Reglas</a>
+  &nbsp; · &nbsp; <a href="#capturas-del-juego">Capturas</a>
+  &nbsp; · &nbsp; <a href="#descargas-android">Android</a>
   &nbsp; · &nbsp; <a href="#ayuda-y-contacto">Ayuda</a>
 </p>
 
-Forma un gabinete de **ocho oradores**, elige a tu líder y añade **cuatro cartas de acción distintas**. Presenta tus cromos en la Tribuna, aprovecha sus doctrinas y decide cuándo atacar, defender o recuperar fuerzas. Tu objetivo: **alcanzar 100 votos**.
+Hemiciclo es un juego independiente de colección y estrategia política por turnos. Prepara un gabinete de **ocho oradores y cuatro acciones distintas**, elige al líder y usa las doctrinas de tus cartas en la Tribuna. Puedes jugar en móvil u ordenador, practicar sin riesgo para tu colección y ajustar el tamaño del texto, los iconos y el sonido.
 
-Hemiciclo está en **prelanzamiento**, versión **v34.0.0.0**. Puedes jugar en el navegador de móvil u ordenador y añadirlo a la pantalla de inicio cuando tu navegador lo permita. La interfaz cuenta con ajustes de texto, iconos y sonido, tutoriales y prácticas sin riesgo para tu colección.
+## Novedades de la versión web
 
-Italia y Rusia se incorporan con **869 oradores nuevos**. Sus cromos aparecen en los sobres generales y en los de su país. Desde cada ficha se pueden consultar las fuentes de sus intervenciones.
+- La **v34.0.0.0** incorpora 869 oradores de Italia y Rusia en sobres generales y nacionales. Puedes consultar el contexto y las referencias de sus intervenciones en la ficha de cada cromo. [Notas de la versión](_dev/releases/v34.0.0.0.md)
+- El juego está disponible en español, inglés, francés, alemán, italiano y ruso. Conserva las frases pronunciadas en inglés y los fragmentos documentados en el idioma seleccionado cuando corresponde.
+- El evento de ampliación reúne **10.000 FS y doce sobres** en cinco entregas. Pueden reclamarlas las cuentas cuya primera entrada sea anterior a las **00:40 del 18 de diciembre de 2026**, hora peninsular española. Las entregas pendientes se pueden reclamar después del corte.
 
-La revisión de **v33.0.0.1** corrige el título de entrada en los cuatro idiomas y la presentación tras usar cartas de acción. Al concluir una partida, el resultado da paso a las recompensas verificadas. Si la aplicación se cierra justo al terminar, conserva el resultado para recuperarlo.
-
-Desde **Perfil → Editar perfil** puedes combinar menú, tapete, reverso y moneda, además de ocho opciones de tipografía. El nivel de experiencia y el Elo se calculan por separado.
-
-<p align="center">
-  <img src="docs/media/profile-v11/profile.png?v=34.0.0.0-promos1" alt="Perfil de Hemiciclo con nivel, experiencia y estadísticas" width="32%">
-  <img src="docs/media/profile-v11/editor.png?v=34.0.0.0-promos1" alt="Editor actual: seis menús, ocho opciones de tipografía y cuatro elecciones visuales independientes" width="32%">
-</p>
+## Capturas del juego
 
 <p align="center">
-  <a href="press/google-play/es-ES/02-combate.png"><img src="docs/media/promos/02-combate.jpg?v=34.0.0.0-promos1" alt="Combate actual: tapetes independientes de jugador y rival, estados visibles y objetivo de 100 votos" width="31%"></a>
-  <a href="press/google-play/es-ES/03-coleccion.png"><img src="docs/media/promos/03-coleccion.jpg?v=34.0.0.0-promos1" alt="Colecciona 2.636 oradores con rasgos y frases propios" width="31%"></a>
-  <a href="press/google-play/es-ES/01-inicio.png"><img src="docs/media/promos/01-inicio.jpg?v=34.0.0.0-promos1" alt="Inicio de Hemiciclo con el hemiciclo y sus cromos" width="31%"></a>
+  <a href="press/google-play/es-ES/01-inicio.png"><img src="docs/media/promos/01-inicio.jpg?v=34.0.0.0-promos2" alt="Entra en el hemiciclo. Menú de inicio con oradores y modos de juego." width="31%"></a>
+  <a href="press/google-play/es-ES/02-combate.png"><img src="docs/media/promos/02-combate.jpg?v=34.0.0.0-promos2" alt="Gana el debate con 100 votos. Bancadas, cartas y marcador de un combate." width="31%"></a>
+  <a href="press/google-play/es-ES/03-coleccion.png"><img src="docs/media/promos/03-coleccion.jpg?v=34.0.0.0-promos2" alt="Colecciona 2.636 oradores. Galería de cromos con rarezas y estadísticas." width="31%"></a>
 </p>
 
 <details>
-<summary><strong>Más imágenes: gabinete, sobres, Liga y Mercado</strong></summary>
+<summary><strong>Gabinete, sobres, Liga y Mercado</strong></summary>
 
 <p align="center">
-  <a href="press/google-play/es-ES/04-gabinete.png"><img src="docs/media/promos/04-gabinete.jpg?v=34.0.0.0-promos1" alt="Gabinete con ocho oradores y cuatro acciones" width="23%"></a>
-  <a href="press/google-play/es-ES/05-sobres.png"><img src="docs/media/promos/05-sobres.jpg?v=34.0.0.0-promos1" alt="Selector de sobres por país" width="23%"></a>
-  <a href="press/google-play/es-ES/06-liga.png"><img src="docs/media/promos/06-liga.jpg?v=34.0.0.0-promos1" alt="Compite en la Liga de los 30" width="23%"></a>
-  <a href="press/google-play/es-ES/07-mercado.png"><img src="docs/media/promos/07-mercado.jpg?v=34.0.0.0-promos1" alt="Venta a la máquina e inventario del Mercado" width="23%"></a>
+  <a href="press/google-play/es-ES/04-gabinete.png"><img src="docs/media/promos/04-gabinete.jpg?v=34.0.0.0-promos2" alt="8 oradores y 4 acciones. Preparación del gabinete." width="23%"></a>
+  <a href="press/google-play/es-ES/05-sobres.png"><img src="docs/media/promos/05-sobres.jpg?v=34.0.0.0-promos2" alt="Abre sobres por país. Tienda de sobres nacionales." width="23%"></a>
+  <a href="press/google-play/es-ES/06-liga.png"><img src="docs/media/promos/06-liga.jpg?v=34.0.0.0-promos2" alt="Asciende en la Liga de los 30. Clasificación de la temporada." width="23%"></a>
+  <a href="press/google-play/es-ES/07-mercado.png"><img src="docs/media/promos/07-mercado.jpg?v=34.0.0.0-promos2" alt="Vende tus cromos repetidos. Inventario disponible en el Mercado." width="23%"></a>
 </p>
-
-Capturas actualizadas de **v34.0.0.0**, con progreso de demostración, tapetes adaptados y menús personalizables. [Ver el material promocional y descargar las siete capturas](press/README.md).
 
 </details>
 
-La tienda ofrece sobres generales y por país, además de una **Tabla de loot** con las probabilidades. La interfaz está disponible en español, inglés, francés y alemán. Cuando existe un original alemán documentado, la opción alemana lo conserva. Las intervenciones pronunciadas en inglés se mantienen en inglés.
+Capturas actualizadas de **v34.0.0.0**, con un perfil de demostración y titulares preparados para una ficha móvil. [Ver los siete originales y descargar el ZIP](press/README.md)
 
-El Buzón reúne las recompensas de los eventos en entregas independientes. La ampliación de Gran Bretaña y Alemania incluye **10.000 FS y tres sobres generales de cada tipo** para las cuentas elegibles. Consulta el aviso del juego para ver las condiciones del evento.
+Desde **Perfil → Editar perfil** puedes combinar menú, tapete, reverso y moneda. También puedes elegir entre ocho opciones de tipografía. El nivel de experiencia y el Elo se calculan por separado.
 
-Ganar cinco partidas seguidas con recompensas activa un bonus aleatorio del 25 % al 50 % de FS y XP durante una hora, seguido de 30 minutos de descanso. La quinta victoria lo activa para las partidas siguientes; las victorias durante el bonus y el descanso no se acumulan. Prácticas, amistosas, regalos, logros, Mercado y premios de temporada quedan fuera. En partidas descargadas se confirma al reconectar, con el reloj del servidor.
+<p align="center">
+  <img src="docs/media/profile-v11/profile.png?v=34.0.0.0-promos2" alt="Perfil de Hemiciclo con nivel, experiencia y estadísticas." width="32%">
+  <img src="docs/media/profile-v11/editor.png?v=34.0.0.0-promos2" alt="Editor de perfil con opciones de menú, tapete, reverso, moneda y tipografía." width="32%">
+</p>
 
 ## Descargas Android
 
-[Descargar APK para Android](https://hemicycle.online/Hemiciclo.apk) · [Descargar AAB para Google Play](https://hemicycle.online/Hemiciclo.aab) · [Ver todos los archivos](https://hemicycle.online/downloads/)
+[Descargar APK para Android](https://hemicycle.online/Hemiciclo.apk) · [Descargar paquete AAB](https://hemicycle.online/Hemiciclo.aab) · [Ver todos los archivos](https://hemicycle.online/downloads/)
 
-Versión Android **0.0.3.0**, código **3**, con el identificador y la firma originales. Abre el juego en `hemicycle.online`; la versión web sigue siendo **v33.0.0.1**. Conserva una copia del progreso si vienes del antiguo dominio. [Detalles de los paquetes](./_dev/android/README.md).
+El paquete Android **0.0.3.0**, código **3**, abre la edición web publicada de Hemiciclo en Android 7 o posterior. El APK se instala en el dispositivo y el AAB sirve para distribuir la aplicación. Conserva una copia del progreso si vienes del antiguo dominio. [Detalles de los paquetes](_dev/android/README.md)
 
 ## Primeros pasos
 
-1. Abre **[hemicycle.online](https://hemicycle.online/)**. Puedes elegir español, inglés, francés o alemán desde el desplegable de bandera y código de país de la pantalla de inicio o de la ventana legal. La elección se guarda para las siguientes entradas. Pulsa **Iniciar**. Puedes continuar como invitado o acceder a una cuenta según tu tramo de edad.
-2. Completa la práctica inicial de ocho pasos. No concede ni consume premios; las guías completas se pueden repetir desde **Ayuda**.
+1. Abre **hemicycle.online** y elige el idioma con el selector de bandera de la pantalla inicial o de la ventana legal. Pulsa **Iniciar** y continúa como invitado o accede a una cuenta según tu tramo de edad. [Abrir el juego](https://hemicycle.online/)
+2. Completa la práctica inicial de ocho pasos. Puedes repetir las guías completas desde **Ayuda**. Las prácticas conservan tu saldo y tu colección.
 3. En **Cromos → Gabinete**, prepara ocho oradores distintos y marca al líder. Puedes guardar cinco gabinetes favoritos y equipar cuatro acciones distintas.
 4. Vuelve a **Inicio**, abre la flecha junto a **Jugar** y elige una modalidad. La partida rápida prepara un gabinete automáticamente con tu colección.
 5. Usa el **Tiempo de Palabra (TdP)** para presentar cartas. Toca un orador de tu Tribuna para escoger su intervención y pulsa **Pasar turno** cuando termines.
@@ -112,6 +109,8 @@ La doctrina de tu líder puede neutralizar otra. Los iconos de estado permiten c
 
 En Clasificatoria y Liga hay transferencia de cromos según el resultado, con protección de los ocho últimos oradores y cuatro últimas acciones únicos. Revisa las reglas de la modalidad antes de entrar.
 
+Al encadenar cinco victorias en partidas con recompensas, se activa durante una hora un bonus aleatorio del 25 % al 50 % de FS y XP. Se aplica a las partidas siguientes y luego tiene 30 minutos de descanso. Las victorias durante el bonus y el descanso quedan fuera de la racha. Si juegas una partida descargada, la confirmación llega al reconectar y usa el reloj del servidor.
+
 ## Colección y Mercado
 
 **Leer mi gabinete** resume costes, funciones y doctrina, avisa de sinergias sin apoyo y ofrece alternativas baratas que ya posees. Antes de Clasificatoria o Liga se revisa qué cromos podrían transferirse al perder; con cuenta se consulta la colección del servidor.
@@ -122,7 +121,7 @@ En horizontal, la navegación pasa al lateral y los menús aprovechan el ancho d
 
 En combate, las auras distinguen protección, aumento de Zasca y regeneración. Confundido afecta al siguiente ataque normal o fuerte, con un 50 % para el objetivo elegido y un 25 % para cada desvío, hacia sí mismo u otro aliado. Si el orador está solo, el autoataque tiene un 50 %. Defender o curar conserva ese estado hasta que se consuma o caduque. Permanecen hasta que termina el efecto, también en oradores que ya han actuado. Toca el indicador de estados para consultar sus reglas y duración; si hay varios, muestra su cantidad. Con movimiento reducido se conserva una versión estática de cada aura.
 
-**Tienda** ofrece sobres que amplían la colección. **FS** es una moneda virtual del juego: actualmente no hay compras con dinero real ni canje por dinero. Desafíos, Logros y Buzón reúnen objetivos y recompensas; despliega la flecha de Inicio para ver los accesos adicionales.
+**Tienda** ofrece sobres generales y por país. Consulta sus probabilidades en **Tabla de loot**. Usa **FS** como moneda virtual del juego. Actualmente no hay compras con dinero real ni canje por dinero. Desafíos, Logros y Buzón reúnen los objetivos y sus recompensas. Despliega la flecha de Inicio para ver los accesos adicionales.
 
 En horizontal, la apertura muestra los cinco cromos completos con botones separados debajo; cada cromo se puede pulsar para consultar su ficha. El cartel y el abanico de Inicio ajustan juntos su escala a la altura disponible.
 
@@ -182,6 +181,7 @@ Abre `http://localhost:8080/`. Esa dirección permite revisar la interfaz y el j
 - [Supervisión y diagnóstico del servicio](_dev/operations/README.md)
 - [Material promocional y exportaciones](press/README.md)
 - [Habilidades básicas: explicación y reparto por cromo](docs/balance/habilidades-v31.0.2.10.md)
+- [Notas de la ampliación de Italia y Rusia](_dev/releases/v34.0.0.0.md)
 - [Notas de la versión v33.0.0.1](_dev/releases/v33.0.0.1.md)
 - [Notas de la ampliación v32.0.0](_dev/releases/v32.0.0.md)
 
