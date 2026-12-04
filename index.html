@@ -88,11 +88,11 @@
 <script src="js/event-presenter.js?v=32.0.0.2-fix1"></script>
 <script src="js/pack-journal.js?v=32.0.0-fixes1"></script>
 <script src="js/expansion-event.js?v=34.0.0.0"></script>
-<script src="js/localized-title.js?v=it-ru-2010-2026"></script>
+<script src="js/localized-title.js?v=34.0.0.1-menu-ru1"></script>
 <script src="js/localization-data.js?v=34.0.0.0"></script>
 <script src="js/localization.js?v=34.0.0.1-frases1"></script>
 <script src="js/ui-preferences.js?v=32.0.0"></script>
-<script src="js/resource-loading.js?v=it-ru-34-warm1" data-worker-version="v34.0.0.1-frases1"></script>
+<script src="js/resource-loading.js?v=it-ru-34-warm1" data-worker-version="v34.0.0.1-menu-ru1"></script>
 <link rel="stylesheet" href="css/menu-senate.css?v=31.0.2.11-uniform7">
 <script src="js/menu-senate.js?v=32.0.0.2-de1"></script>
 <link rel="stylesheet" href="css/menu-navigation.css?v=31.0.2.5-sprites1">
@@ -133,11 +133,11 @@
 <script src="js/pack-rules.js?v=32.0.0"></script>
 <script src="js/localization-gb-de.js?v=33.0.0.1-fuentes1"></script>
 <script src="js/localization-de.js?v=gb-de-2010-2026"></script>
-<script src="js/localization-it-ru.js?v=it-ru-2010-2026"></script>
+<script src="js/localization-it-ru.js?v=34.0.0.1-menu-ru1"></script>
 <script src="js/entry-locale.js?v=it-ru-2010-2026"></script>
 <script src="js/collection-milestones.js?v=32.0.0.2-gbde1"></script>
 <script src="js/objectives.js?v=32.0.0.2-gbde1"></script>
-<link rel="stylesheet" href="css/progression-ui.css?v=31.0.2.3-reading1">
+<link rel="stylesheet" href="css/progression-ui.css?v=34.0.0.1-menu-ru1">
 <script src="js/market-tutorial.js?v=31.0.2.4-market2"></script>
 <script src="js/balance-review.js?v=32.0.0.2"></script>
 <script src="js/battle-history-ui.js?v=32.0.0-fixes1"></script>
@@ -171,7 +171,7 @@
 <script src="js/offline-combat.js?v=33.0.0.1-hotfix1"></script>
 <script src="js/market-rules.js?v=31.0.2.0"></script>
 <link rel="stylesheet" href="css/game-select.css?v=31.0.2.6-onboarding1">
-<link rel="stylesheet" href="css/expansion-v32.css?v=34.0.0.0">
+<link rel="stylesheet" href="css/expansion-v32.css?v=34.0.0.1-menu-ru1">
 <link rel="stylesheet" href="css/landscape.css?v=flow-review2-options1">
 <script src="js/game-select.js?v=34.0.0.0"></script>
 <script src="js/market-ui.js?v=gb-de-2010-2026"></script>
@@ -661,7 +661,7 @@ function closeModal(preserveObjectives){
  syncBattleActions();
  if(TUTORIAL)TUTORIAL.render();if(TACTICAL_GUIDES&&!PRACTICE_PREPARING)Object.keys(TACTICAL_GUIDES).forEach(function(k){TACTICAL_GUIDES[k].render();});
  if(MENU_GUIDE)MENU_GUIDE.render();
- if(MARKET_GUIDE){if(SCREEN==='mercado'&&MARKET_GUIDE_DEMO){var demo=document.createElement('div');demo.className='market-guide-demo trade-visual';demo.innerHTML=CARDS.slice(0,2).map(function(c){return '<div>'+cromoHTML(c,{noCardAttr:true})+'</div>';}).join('');var body=document.getElementById('marketBody');if(body)body.prepend(demo);}MARKET_GUIDE.render();}
+ if(MARKET_GUIDE){if(SCREEN==='mercado'&&MARKET_GUIDE_DEMO){var demo=document.createElement('div');demo.className='market-guide-demo trade-visual';demo.innerHTML=CARDS.slice(0,2).map(function(c){return '<div>'+cromoHTML(c,{noCardAttr:true})+'</div>';}).join('')+'<span class="market-guide-demo-caption">Demostración · sin operaciones</span>';var body=document.getElementById('marketBody');if(body)body.prepend(demo);}MARKET_GUIDE.render();}
  if(typeof HemicycleResultTally!=='undefined')HemicycleResultTally.render(SCREEN==='result'?SO:null,G,D());
  if(SCREEN==='result'&&HISTORY)HISTORY.record(SO,G);
  if(SCREEN==='result'&&typeof HemicycleVictoryBoostUI!=='undefined')HemicycleVictoryBoostUI.maybeShow(SO,economyAccount()?economyAccount().userId:lsGet(HemicycleBackup.key).id);
@@ -1341,7 +1341,7 @@ function paint(){
  if(typeof HemicycleBattleVisuals!=='undefined')HemicycleBattleVisuals.render(SCREEN==='battle'?G:null,{refresh:paint,cardHTML:cromoBattle,refreshArt:syncGoldCanvases});
  if(TUTORIAL)TUTORIAL.render();if(TACTICAL_GUIDES&&!PRACTICE_PREPARING)Object.keys(TACTICAL_GUIDES).forEach(function(k){TACTICAL_GUIDES[k].render();});
  if(MENU_GUIDE)MENU_GUIDE.render();
- if(MARKET_GUIDE){if(SCREEN==='mercado'&&MARKET_GUIDE_DEMO){var demo=document.createElement('div');demo.className='market-guide-demo trade-visual';demo.innerHTML=CARDS.slice(0,2).map(function(c){return '<div>'+cromoHTML(c,{noCardAttr:true})+'</div>';}).join('');var body=document.getElementById('marketBody');if(body)body.prepend(demo);}MARKET_GUIDE.render();}
+ if(MARKET_GUIDE){if(SCREEN==='mercado'&&MARKET_GUIDE_DEMO){var demo=document.createElement('div');demo.className='market-guide-demo trade-visual';demo.innerHTML=CARDS.slice(0,2).map(function(c){return '<div>'+cromoHTML(c,{noCardAttr:true})+'</div>';}).join('')+'<span class="market-guide-demo-caption">Demostración · sin operaciones</span>';var body=document.getElementById('marketBody');if(body)body.prepend(demo);}MARKET_GUIDE.render();}
  if(typeof HemicycleResultTally!=='undefined')HemicycleResultTally.render(SCREEN==='result'?SO:null,G,D());
  if(SCREEN==='result'&&HISTORY)HISTORY.record(SO,G);
  if(SCREEN==='result'&&typeof HemicycleVictoryBoostUI!=='undefined')HemicycleVictoryBoostUI.maybeShow(SO,economyAccount()?economyAccount().userId:lsGet(HemicycleBackup.key).id);
